@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 5 - データサイエンス100本ノック</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1, h2 { color: #333; }
+        p { line-height: 1.6; }
+        pre { background: #f4f4f4; padding: 10px; border-radius: 5px; }
+        .container { max-width: 800px; margin: auto; }
+        a { text-decoration: none; color: #007bff; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html">← 目次に戻る</a>
+        <h1>Chapter 5　集計</h1>
+
+        <h2 id="knock021">KNOCK 021　カウント　データの件数をカウントする</h2>
+        <p><strong>課題</strong>: レシート明細データから全レコード数をカウントせよ。</p>
+        <p><strong>解説</strong>: COUNT(*)を使ってテーブルの行数をカウント。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT COUNT(*) FROM receipt;</code></pre>
+
+        <h2 id="knock022">KNOCK 022　カウント　データのユニーク件数をカウントする</h2>
+        <p><strong>課題</strong>: レシート明細データから顧客ID（customer_id）のユニーク件数をカウントせよ。</p>
+        <p><strong>解説</strong>: COUNT(DISTINCT)を使ってユニークな値のみをカウント。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT COUNT(DISTINCT customer_id) FROM receipt;</code></pre>
+
+        <h2 id="knock023">KNOCK 023　合計　対象データの合計値を算出する</h2>
+        <p><strong>課題</strong>: レシート明細データから売上金額（amount）の合計値を算出せよ。</p>
+        <p><strong>解説</strong>: SUM()関数を使って数値の合計を計算。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT SUM(amount) FROM receipt;</code></pre>
+
+        <h2 id="knock024">KNOCK 024　Max/Min　対象データの最大値を求める</h2>
+        <p><strong>課題</strong>: レシート明細データから売上金額（amount）の最大値を求めよ。</p>
+        <p><strong>解説</strong>: MAX()関数を使って最大値を取得。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT MAX(amount) FROM receipt;</code></pre>
+
+        <h2 id="knock025">KNOCK 025　Max/Min　対象データの最小値を求める</h2>
+        <p><strong>課題</strong>: レシート明細データから売上金額（amount）の最小値を求めよ。</p>
+        <p><strong>解説</strong>: MIN()関数を使って最小値を取得。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT MIN(amount) FROM receipt;</code></pre>
+
+        <h2 id="knock026">KNOCK 026　Max/Min　集計結果に対する条件指定で絞り込む</h2>
+        <p><strong>課題</strong>: レシート明細データから顧客ごとの売上合計を計算し、合計が5000以上の顧客のみを抽出せよ。</p>
+        <p><strong>解説</strong>: GROUP BY + HAVING句を使って集計結果に対する条件指定。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT customer_id, SUM(amount) AS total FROM receipt GROUP BY customer_id HAVING SUM(amount) >= 5000;</code></pre>
+
+        <h2 id="knock027">KNOCK 027　統計量　対象データの平均値を求める</h2>
+        <p><strong>課題</strong>: レシート明細データから売上金額（amount）の平均値を求めよ。</p>
+        <p><strong>解説</strong>: AVG()関数を使って平均値を計算。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT AVG(amount) FROM receipt;</code></pre>
+
+        <h2 id="knock028">KNOCK 028　統計量　対象データの中央値を求める</h2>
+        <p><strong>課題</strong>: レシート明細データから売上金額（amount）の中央値を求めよ。</p>
+        <p><strong>解説</strong>: PERCENTILE_CONT()やMEDIAN()関数で中央値（50パーセンタイル）を計算。データベースにより関数名が異なる。</p>
+        <p><strong>解答例 (SQL - PostgreSQL)</strong>:</p>
+        <pre><code>SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY amount) FROM receipt;</code></pre>
+
+        <h2 id="knock029">KNOCK 029　統計量　対象データの最頻値を求める</h2>
+        <p><strong>課題</strong>: レシート明細データから売上金額（amount）の最頻値（最も多く現れる値）を求めよ。</p>
+        <p><strong>解説</strong>: MODE()関数または、GROUP BY + ORDER BY + LIMIT 1を使用。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT amount FROM receipt GROUP BY amount ORDER BY COUNT(*) DESC LIMIT 1;</code></pre>
+
+        <h2 id="knock030">KNOCK 030　統計量　対象データの分散を求める</h2>
+        <p><strong>課題</strong>: レシート明細データから売上金額（amount）の分散を求めよ。</p>
+        <p><strong>解説</strong>: VAR_POP()またはVAR_SAMP()関数を使用。全体分散（POP）と標本分散（SAMP）がある。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT VAR_POP(amount) FROM receipt;</code></pre>
+
+        <h2 id="knock031">KNOCK 031　統計量　対象データの標準偏差を求める</h2>
+        <p><strong>課題</strong>: レシート明細データから売上金額（amount）の標準偏差を求めよ。</p>
+        <p><strong>解説</strong>: STDDEV_POP()またはSTDDEV_SAMP()関数を使用。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT STDDEV_POP(amount) FROM receipt;</code></pre>
+
+        <h2 id="knock032">KNOCK 032　統計量　データのパーセンタイル値を求める</h2>
+        <p><strong>課題</strong>: レシート明細データから売上金額（amount）の25パーセンタイル値、50パーセンタイル値、75パーセンタイル値を求めよ。</p>
+        <p><strong>解説</strong>: PERCENTILE_CONT()関数を使ってパーセンタイルを計算。</p>
+        <p><strong>解答例 (SQL - PostgreSQL)</strong>:</p>
+        <pre><code>SELECT 
+  PERCENTILE_CONT(0.25) WITHIN GROUP (ORDER BY amount) AS p25,
+  PERCENTILE_CONT(0.50) WITHIN GROUP (ORDER BY amount) AS p50,
+  PERCENTILE_CONT(0.75) WITHIN GROUP (ORDER BY amount) AS p75
+FROM receipt;</code></pre>
+
+        <h2 id="knock033">KNOCK 033　統計量　統計量に対する条件指定で絞り込む</h2>
+        <p><strong>課題</strong>: レシート明細データから顧客ごとの売上平均を計算し、平均が1000以上の顧客のみを抽出せよ。</p>
+        <p><strong>解説</strong>: GROUP BY + HAVING句を使って統計量に対する条件指定。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT customer_id, AVG(amount) AS avg_amount FROM receipt GROUP BY customer_id HAVING AVG(amount) >= 1000;</code></pre>
+    </div>
+</body>
+</html>

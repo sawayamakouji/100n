@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 9 - データサイエンス100本ノック</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1, h2 { color: #333; }
+        p { line-height: 1.6; }
+        pre { background: #f4f4f4; padding: 10px; border-radius: 5px; }
+        .container { max-width: 800px; margin: auto; }
+        a { text-decoration: none; color: #007bff; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html">← 目次に戻る</a>
+        <h1>Chapter 9　データ変換</h1>
+
+        <h2 id="knock045">KNOCK 045　日付型からの変換　日付型データを文字列データに変換する</h2>
+        <p><strong>課題</strong>: 日付型の売上日（sales_ymd）を文字列に変換せよ。</p>
+        <p><strong>解説</strong>: TO_CHAR()関数を使って日付を文字列に変換。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT TO_CHAR(sales_ymd, 'YYYY-MM-DD') AS sales_date FROM receipt;</code></pre>
+
+        <h2 id="knock046">KNOCK 046　日付型への変換　文字データを日付型データに変換する</h2>
+        <p><strong>課題</strong>: 文字型の日付データを日付型に変換せよ。</p>
+        <p><strong>解説</strong>: TO_DATE()またはCAST()関数を使用。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT TO_DATE(sales_ymd, 'YYYYMMDD') AS sales_date FROM receipt;</code></pre>
+
+        <h2 id="knock047">KNOCK 047　日付型への変換　数値データを日付型データに変換する</h2>
+        <p><strong>課題</strong>: 数値型の日付データ（YYYYMMDD）を日付型に変換せよ。</p>
+        <p><strong>解析</strong>: 数値を文字列に変換してから日付に変換。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT TO_DATE(TO_CHAR(sales_ymd), 'YYYYMMDD') AS sales_date FROM receipt;</code></pre>
+
+        <h2 id="knock048">KNOCK 048　日付型への変換　エポック秒（UNIX時間）を日付型データに変換する</h2>
+        <p><strong>課題</strong>: UNIX時間（エポック秒）を日付型に変換せよ。</p>
+        <p><strong>解説</strong>: to_timestamp()関数を使用。</p>
+        <p><strong>解答例 (SQL - PostgreSQL)</strong>:</p>
+        <pre><code>SELECT to_timestamp(unix_timestamp) AS sales_date FROM receipt;</code></pre>
+
+        <h2 id="knock049">KNOCK 049　日付要素の取り出し　日付データから特定の年だけ取り出す</h2>
+        <p><strong>課題</strong>: 売上日から年を抽出せよ。</p>
+        <p><strong>解説</strong>: EXTRACT()やFORMAT()関数で日付要素を抽出。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT EXTRACT(YEAR FROM sales_ymd) AS year FROM receipt;</code></pre>
+
+        <h2 id="knock050">KNOCK 050　日付要素の取り出し　日付データから特定の月だけ取り出す</h2>
+        <p><strong>課題</strong>: 売上日から月を抽出せよ。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT EXTRACT(MONTH FROM sales_ymd) AS month FROM receipt;</code></pre>
+
+        <h2 id="knock051">KNOCK 051　日付要素の取り出し　日付データから特定の日だけ取り出す</h2>
+        <p><strong>課題</strong>: 売上日から日を抽出せよ。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT EXTRACT(DAY FROM sales_ymd) AS day FROM receipt;</code></pre>
+
+        <h2 id="knock052">KNOCK 052　二値化　数値データを二値（0と1）データに変換する</h2>
+        <p><strong>課題</strong>: 売上金額が1000以上なら1、それ以外は0に変換せよ。</p>
+        <p><strong>解説</strong>: CASE文を使って条件分岐。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT CASE WHEN amount >= 1000 THEN 1 ELSE 0 END AS amount_flag FROM receipt;</code></pre>
+
+        <h2 id="knock053">KNOCK 053　二値化　文字データを二値（0と1）データに変換する</h2>
+        <p><strong>課題</strong>: 顧客属性が"A"なら1、それ以外は0に変換せよ。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT CASE WHEN customer_type = 'A' THEN 1 ELSE 0 END AS type_flag FROM customer;</code></pre>
+
+        <h2 id="knock054">KNOCK 054　カテゴリ化　テキストラベルからカテゴリデータを作成する</h2>
+        <p><strong>課題</strong>: 売上金額を"Low"、"Medium"、"High"にカテゴリ化せよ。</p>
+        <p><strong>解説</strong>: CASE文を使ってカテゴリ分け。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT CASE WHEN amount < 500 THEN 'Low' WHEN amount < 1500 THEN 'Medium' ELSE 'High' END AS amount_category FROM receipt;</code></pre>
+
+        <h2 id="knock055">KNOCK 055　カテゴリ化　数値からカテゴリデータを作成する</h2>
+        <p><strong>課題</strong>: 顧客年齢を20代、30代、40代以上にカテゴリ化せよ。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT CASE WHEN age >= 40 THEN '40代以上' WHEN age >= 30 THEN '30代' ELSE '20代' END AS age_category FROM customer;</code></pre>
+
+        <h2 id="knock056">KNOCK 056　カテゴリ化　件数の少ないカテゴリを適切なカテゴリに寄せる</h2>
+        <p><strong>課題</strong>: 商品カテゴリで件数が少ないカテゴリを"Other"に統合せよ。</p>
+        <p><strong>解説</strong>: GROUP BY + HAVING で件数をカウントし、条件分岐で統合。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT CASE WHEN category IN (SELECT category FROM receipt GROUP BY category HAVING COUNT(*) < 100) THEN 'Other' ELSE category END AS category FROM receipt;</code></pre>
+
+        <h2 id="knock057">KNOCK 057　カテゴリ化　カテゴリ同士を組合せた新たなカテゴリを作成する</h2>
+        <p><strong>課題</strong>: 顧客属性（A/B）と購買頻度（高/低）を組み合わせた新カテゴリを作成せよ。</p>
+        <p><strong>解説</strong>: CONCAT()やCONCAT_WS()で複数カテゴリを組み合わせ。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT CONCAT(customer_type, '_', frequency) AS combined_category FROM customer;</code></pre>
+
+        <h2 id="knock058">KNOCK 058　ダミー変数化　ダミー変数（0と1）に変換する（カテゴリ型→ダミー変数）</h2>
+        <p><strong>課題</strong>: 顧客属性（A、B、C）をダミー変数に変換せよ。</p>
+        <p><strong>解説</strong>: CASE文で各カテゴリごとに0/1のダミー変数を作成。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT 
+       CASE WHEN customer_type = 'A' THEN 1 ELSE 0 END AS type_A,
+       CASE WHEN customer_type = 'B' THEN 1 ELSE 0 END AS type_B,
+       CASE WHEN customer_type = 'C' THEN 1 ELSE 0 END AS type_C
+FROM customer;</code></pre>
+    </div>
+</body>
+</html>

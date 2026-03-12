@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 17-22 - データサイエンス100本ノック</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1, h2 { color: #333; }
+        p { line-height: 1.6; }
+        pre { background: #f4f4f4; padding: 10px; border-radius: 5px; }
+        .container { max-width: 800px; margin: auto; }
+        a { text-decoration: none; color: #007bff; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html">← 目次に戻る</a>
+        <h1>Chapter 17　座標データ</h1>
+
+        <h2 id="knock085">KNOCK 085　ジオコード　郵便番号からジオコードに変換する</h2>
+        <p><strong>課題</strong>: 郵便番号から緯度経度を取得せよ。</p>
+        <p><strong>解説</strong>: 郵便番号マスタを結合してジオコード情報を取得。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT c.customer_id, zm.latitude, zm.longitude FROM customer c LEFT JOIN zipcode_master zm ON c.zipcode = zm.zipcode;</code></pre>
+
+        <h2 id="knock086">KNOCK 086　ジオコード　経度緯度から距離を計算する</h2>
+        <p><strong>課題</strong>: 2点の緯度経度からハーバサイン距離を計算せよ。</p>
+        <p><strong>解説</strong>: ハーバサイン公式で地球上の2点間の距離を計算。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT 
+  6371 * 2 * ASIN(SQRT(
+    SIN(RADIANS(lat2 - lat1) / 2) ^ 2 + 
+    COS(RADIANS(lat1)) * COS(RADIANS(lat2)) * SIN(RADIANS(lon2 - lon1) / 2) ^ 2
+  )) AS distance_km
+FROM points;</code></pre>
+
+        <h1>Chapter 18　名寄せ</h1>
+
+        <h2 id="knock087">KNOCK 087　完全一致　PK以外の項目を利用した名寄せを行う</h2>
+        <p><strong>課題</strong>: 他のテーブルのレコードとPK以外の項目で名寄せせよ。</p>
+        <p><strong>解説</strong>: 複数の列を条件に結合。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT DISTINCT t1.id, t2.id FROM table1 t1 INNER JOIN table2 t2 ON t1.name = t2.name AND t1.age = t2.age;</code></pre>
+
+        <h2 id="knock088">KNOCK 088　変換データ作成　名寄変換データを作成する</h2>
+        <p><strong>課題</strong>: 名寄せの対応付けテーブルを作成せよ。</p>
+        <p><strong>解説</strong>: マッピングテーブルを生成。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT DISTINCT t1.id AS id1, t2.id AS id2 FROM table1 t1 INNER JOIN table2 t2 ON t1.name = t2.name;</code></pre>
+
+        <h1>Chapter 19　データ分割</h1>
+
+        <h2 id="knock089">KNOCK 089　レコードデータ　ホールドアウト法によるデータの分割を行う</h2>
+        <p><strong>課題</strong>: レコードをランダムに訓練データ（70%）とテストデータ（30%）に分割せよ。</p>
+        <p><strong>解説</strong>: RANDOM()を使ってデータを分割。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT *, CASE WHEN RANDOM() < 0.7 THEN 'train' ELSE 'test' END AS dataset FROM receipt;</code></pre>
+
+        <h2 id="knock090">KNOCK 090　時系列データ　時系列データを分割する</h2>
+        <p><strong>課題</strong>: 時系列データを時間軸で訓練（前70%）とテスト（後30%）に分割せよ。</p>
+        <p><strong>解説</strong>: 日付を基準に分割。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT *, CASE WHEN sales_ymd < (SELECT PERCENTILE_CONT(0.7) WITHIN GROUP (ORDER BY sales_ymd) FROM receipt) THEN 'train' ELSE 'test' END AS dataset FROM receipt;</code></pre>
+
+        <h1>Chapter 20　不均衡データ</h1>
+
+        <h2 id="knock091">KNOCK 091　アンダーサンプリング　アンダーサンプリングにより不均衡データを調整する</h2>
+        <p><strong>課題</strong>: 多数派クラスをサンプリングして不均衡を調整せよ。</p>
+        <p><strong>解説</strong>: 多数派から少数派と同じ件数だけランダムに抽出。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT * FROM receipt WHERE target_class = 1 UNION ALL SELECT * FROM receipt WHERE target_class = 0 AND RANDOM() < (SELECT COUNT(*) FROM receipt WHERE target_class = 1) / COUNT(*) FROM receipt WHERE target_class = 0;</code></pre>
+
+        <h1>Chapter 21　正規化・非正規化</h1>
+
+        <h2 id="knock092">KNOCK 092　正規化　第三正規形に正規化する</h2>
+        <p><strong>課題</strong>: テーブル構造を第3正規形に正規化せよ。</p>
+        <p><strong>解説</strong>: 関数従属性を排除してテーブル設計を最適化。</p>
+        <p><strong>解答例</strong>: 実装は複雑なため、データベース設計の基本を参照。</p>
+
+        <h2 id="knock093">KNOCK 093　非正規化　第三正規形から非正規化する</h2>
+        <p><strong>課題</strong>: 複数テーブルを結合して非正規化テーブルを作成せよ。</p>
+        <p><strong>解説</strong>: 検索パフォーマンス向上のため、テーブルを統合。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT r.*, c.customer_name, p.product_name FROM receipt r LEFT JOIN customer c ON r.customer_id = c.customer_id LEFT JOIN product p ON r.product_id = p.product_id;</code></pre>
+
+        <h1>Chapter 22　ファイル入出力</h1>
+
+        <h2 id="knock094">KNOCK 094　CSV出力（ヘッダ有り、コード変換なし）</h2>
+        <p><strong>課題</strong>: テーブルをヘッダ付きCSVとして出力せよ。</p>
+        <p><strong>解説</strong>: COPY COMMNDでCSV出力。</p>
+        <p><strong>解答例 (SQL - PostgreSQL)</strong>:</p>
+        <pre><code>COPY (SELECT * FROM receipt) TO 'receipt.csv' WITH CSV HEADER;</code></pre>
+
+        <h2 id="knock095">KNOCK 095　CSV出力（ヘッダ有り、UTF-8→SJIS）</h2>
+        <p><strong>課題</strong>: テーブルをSJIS形式でCSV出力せよ。</p>
+        <p><strong>解説</strong>: キャラクタセット変換を含む出力。</p>
+
+        <h2 id="knock096">KNOCK 096　CSV出力（ヘッダ無し）</h2>
+        <p><strong>課題</strong>: テーブルをヘッダなしCSVとして出力せよ。</p>
+        <p><strong>解答例 (SQL - PostgreSQL)</strong>:</p>
+        <pre><code>COPY (SELECT * FROM receipt) TO 'receipt_no_header.csv' WITH CSV;</code></pre>
+
+        <h2 id="knock097">KNOCK 097　CSV入力（ヘッダ有り）</h2>
+        <p><strong>課題</strong>: ヘッダ付きCSVから新テーブルにインポートせよ。</p>
+        <p><strong>解答例 (SQL - PostgreSQL)</strong>:</p>
+        <pre><code>COPY receipt FROM 'receipt.csv' WITH CSV HEADER;</code></pre>
+
+        <h2 id="knock098">KNOCK 098　CSV入力（ヘッダ無し）</h2>
+        <p><strong>課題</strong>: ヘッダなしCSVからインポートせよ。</p>
+        <p><strong>解答例 (SQL - PostgreSQL)</strong>:</p>
+        <pre><code>COPY receipt FROM 'receipt_no_header.csv' WITH CSV;</code></pre>
+
+        <h2 id="knock099">KNOCK 099　TSV出力（ヘッダ有り）</h2>
+        <p><strong>課題</strong>: テーブルをTSVフォーマットで出力せよ。</p>
+        <p><strong>解答例 (SQL - PostgreSQL)</strong>:</p>
+        <pre><code>COPY (SELECT * FROM receipt) TO 'receipt.tsv' WITH CSV HEADER DELIMITER E'\t';</code></pre>
+
+        <h2 id="knock100">KNOCK 100　TSV入力（ヘッダ有り）</h2>
+        <p><strong>課題</strong>: ヘッダ付きTSVからインポートせよ。</p>
+        <p><strong>解答例 (SQL - PostgreSQL)</strong>:</p>
+        <pre><code>COPY receipt FROM 'receipt.tsv' WITH CSV HEADER DELIMITER E'\t';</code></pre>
+    </div>
+</body>
+</html>

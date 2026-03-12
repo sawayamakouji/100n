@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 3 - データサイエンス100本ノック</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1, h2 { color: #333; }
+        p { line-height: 1.6; }
+        pre { background: #f4f4f4; padding: 10px; border-radius: 5px; }
+        .container { max-width: 800px; margin: auto; }
+        a { text-decoration: none; color: #007bff; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html">← 目次に戻る</a>
+        <h1>Chapter 3　あいまい条件</h1>
+
+        <h2 id="knock010">KNOCK 010　前方一致　データの前方一致で条件指定する</h2>
+        <p><strong>課題</strong>: 顧客データ（customer）から顧客名（customer_name）が"山"で始まるレコードを抽出せよ。</p>
+        <p><strong>解説</strong>: LIKE演算子を使って文字列の先頭一致を指定する。%は任意の文字列にマッチ。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT * FROM customer WHERE customer_name LIKE '山%';</code></pre>
+
+        <h2 id="knock011">KNOCK 011　後方一致　データの後方一致で条件指定する</h2>
+        <p><strong>課題</strong>: 顧客データ（customer）から顧客名（customer_name）が"子"で終わるレコードを抽出せよ。</p>
+        <p><strong>解説</strong>: LIKE演算子を使って文字列の末尾一致を指定。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT * FROM customer WHERE customer_name LIKE '%子';</code></pre>
+
+        <h2 id="knock012">KNOCK 012　部分一致　データの部分一致で条件指定する</h2>
+        <p><strong>課題</strong>: 顧客データ（customer）から顧客名（customer_name）に"田"を含むレコードを抽出せよ。</p>
+        <p><strong>解説</strong>: LIKE演算子で前後に%をつけることで、任意の位置の文字列にマッチ。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT * FROM customer WHERE customer_name LIKE '%田%';</code></pre>
+
+        <h2 id="knock013">KNOCK 013　前方一致　正規表現の前方一致で条件指定する</h2>
+        <p><strong>課題</strong>: 顧客データ（customer）から顧客名（customer_name）が正規表現で"^山"に合致するレコードを抽出せよ。</p>
+        <p><strong>解説</strong>: 正規表現を使った前方一致。データベースやSQLによって構文が異なる場合あり。</p>
+        <p><strong>解答例 (SQL - PostgreSQL)</strong>:</p>
+        <pre><code>SELECT * FROM customer WHERE customer_name ~ '^山';</code></pre>
+
+        <h2 id="knock014">KNOCK 014　後方一致　正規表現の後方一致で条件指定する</h2>
+        <p><strong>課題</strong>: 顧客データ（customer）から顧客名が正規表現で"子$"に合致するレコードを抽出せよ。</p>
+        <p><strong>解答例 (SQL - PostgreSQL)</strong>:</p>
+        <pre><code>SELECT * FROM customer WHERE customer_name ~ '子$';</code></pre>
+
+        <h2 id="knock015">KNOCK 015　部分一致　正規表現の部分一致で条件指定する</h2>
+        <p><strong>課題</strong>: 顧客データから顧客名が正規表現で"田"に合致するレコードを抽出せよ。</p>
+        <p><strong>解答例 (SQL - PostgreSQL)</strong>:</p>
+        <pre><code>SELECT * FROM customer WHERE customer_name ~ '田';</code></pre>
+
+        <h2 id="knock016">KNOCK 016　フォーマット一致　特定のデータ書式で条件指定する</h2>
+        <p><strong>課題</strong>: レシート明細データから売上日（sales_ymd）が"YYYYMMDD"形式のレコードを抽出せよ。</p>
+        <p><strong>解説</strong>: 正規表現を使ってフォーマットをバリデーション。</p>
+        <p><strong>解答例 (SQL - PostgreSQL)</strong>:</p>
+        <pre><code>SELECT * FROM receipt WHERE sales_ymd::text ~ '^[0-9]{4}[0-9]{2}[0-9]{2}$';</code></pre>
+    </div>
+</body>
+</html>

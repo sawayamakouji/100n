@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 2 - データサイエンス100本ノック</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1, h2 { color: #333; }
+        p { line-height: 1.6; }
+        pre { background: #f4f4f4; padding: 10px; border-radius: 5px; }
+        .container { max-width: 800px; margin: auto; }
+        a { text-decoration: none; color: #007bff; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html">← 目次に戻る</a>
+        <h1>Chapter 2　行に対する操作</h1>
+
+        <h2 id="knock004">KNOCK 004　単一条件　特定条件に合致する行を抽出（=、>、<）</h2>
+        <p><strong>課題</strong>: レシート明細データ（receipt）から売上金額（amount）が500以上のレコードを抽出せよ。</p>
+        <p><strong>解説</strong>: WHERE句を使って条件を指定し、該当する行のみをフィルタリングする。比較演算子（=、>、<）を使って単一の条件を設定。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT * FROM receipt WHERE amount >= 500;</code></pre>
+
+        <h2 id="knock005">KNOCK 005　複数条件　複数条件に合致する行を抽出する①</h2>
+        <p><strong>課題</strong>: レシート明細データ（receipt）から売上金額（amount）が1000以上かつ顧客ID（customer_id）が"CS"から始まるレコードを抽出せよ。</p>
+        <p><strong>解説</strong>: AND演算子を使って複数の条件を組み合わせる。文字列の前方一致はLIKE演算子を使用。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT * FROM receipt WHERE amount >= 1000 AND customer_id LIKE 'CS%';</code></pre>
+
+        <h2 id="knock006">KNOCK 006　複数条件　複数条件に合致する行を抽出する②</h2>
+        <p><strong>課題</strong>: レシート明細データ（receipt）から売上金額（amount）が100以上または数量（quantity）が5以上のレコードを抽出し、さらに店舗コード（store_cd）が"S001"のものに絞り込め。</p>
+        <p><strong>解説</strong>: OR演算子とAND演算子を組み合わせ、括弧を使って優先順位を制御する。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT * FROM receipt WHERE (amount >= 100 OR quantity >= 5) AND store_cd = 'S001';</code></pre>
+
+        <h2 id="knock007">KNOCK 007　範囲指定　複数条件に合致する行を抽出する③</h2>
+        <p><strong>課題</strong>: レシート明細データ（receipt）から売上金額（amount）が100以上500以下のレコードを抽出せよ。</p>
+        <p><strong>解説</strong>: BETWEEN演算子を使って範囲を指定する。これにより、>= と <= を組み合わせた条件を簡潔に記述できる。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT * FROM receipt WHERE amount BETWEEN 100 AND 500;</code></pre>
+
+        <h2 id="knock008">KNOCK 008　不一致　特定条件に合致しない行を抽出する（!=）</h2>
+        <p><strong>課題</strong>: レシート明細データ（receipt）から店舗コード（store_cd）が"S001"でないレコードを抽出せよ。</p>
+        <p><strong>解説</strong>: <> または != 演算子を使って不一致条件を指定する。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT * FROM receipt WHERE store_cd <> 'S001';</code></pre>
+
+        <h2 id="knock009">KNOCK 009　補集合　ド・モルガンの法則で書き換える</h2>
+        <p><strong>課題</strong>: レシート明細データ（receipt）から売上金額（amount）が100以下または数量（quantity）が5以下のレコードを除外せよ（ド・モルガンの法則を使用）。</p>
+        <p><strong>解説</strong>: ド・モルガンの法則（NOT(A OR B) = NOT A AND NOT B）を使って条件を書き換える。これにより、NOT演算子を効率的に使用。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT * FROM receipt WHERE NOT (amount <= 100 OR quantity <= 5);</code></pre>
+    </div>
+</body>
+</html>

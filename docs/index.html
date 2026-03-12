@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>データサイエンス100本ノック（構造化データ加工編）</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f9f9f9; }
+        h1, h2, h3 { color: #333; }
+        ul { list-style-type: none; padding-left: 20px; }
+        li { margin: 8px 0; }
+        a { text-decoration: none; color: #007bff; }
+        a:hover { text-decoration: underline; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .header { text-align: center; border-bottom: 3px solid #007bff; padding-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>データサイエンス100本ノック（構造化データ加工編）</h1>
+            <p>SQLを使った構造化データ加工の実践教材</p>
+        </div>
+
+        <h2>Part 1　データサイエンス100本ノック（構造化データ加工編）とは何か</h2>
+        <ul>
+            <li><a href="part1.html#11">1.1　データサイエンティストが必要とされる社会背景</a></li>
+            <li><a href="part1.html#12">1.2　100本ノックの狙い</a></li>
+            <li><a href="part1.html#13">1.3　100本ノックのの問題構成とその意図</a></li>
+            <li><a href="part1.html#14">1.4　100本ノックの提供コンテンツ</a></li>
+            <li><a href="part1.html#15">1.5　本書の見方</a></li>
+        </ul>
+
+        <h2>Part 2　100本ノック環境のセットアップと利用方法</h2>
+        <ul>
+            <li><a href="part2.html#21">2.1　100 本ノック環境について</a></li>
+            <li><a href="part2.html#22">2.2　100本ノック環境を動かすために必要なリソースやソフトウェア</a></li>
+            <li><a href="part2.html#23">2.3　Dockerのインストール</a></li>
+            <li><a href="part2.html#24">2.4　Docker Desktopの起動</a></li>
+            <li><a href="part2.html#25">2.5　100本ノック環境の取得</a></li>
+            <li><a href="part2.html#26">2.6　100本ノック環境の起動</a></li>
+        </ul>
+
+        <h2>Part 3　データサイエンス100 本ノック（構造化データ加工編）</h2>
+        
+        <h3>Chapter 1　列に対する操作</h3>
+        <ul>
+            <li><a href="chapter1.html#knock001">KNOCK 001　全項目指定　全項目を指定行数抽出する</a></li>
+            <li><a href="chapter1.html#knock002">KNOCK 002　列指定　特定の列を抽出する</a></li>
+            <li><a href="chapter1.html#knock003">KNOCK 003　列名変更　指定列の列名を変更する</a></li>
+        </ul>
+
+        <h3>Chapter 2　行に対する操作</h3>
+        <ul>
+            <li><a href="chapter2.html#knock004">KNOCK 004　単一条件　特定条件に合致する行を抽出（=、>、<）</a></li>
+            <li><a href="chapter2.html#knock005">KNOCK 005　複数条件　複数条件に合致する行を抽出する①</a></li>
+            <li><a href="chapter2.html#knock006">KNOCK 006　複数条件　複数条件に合致する行を抽出する②</a></li>
+            <li><a href="chapter2.html#knock007">KNOCK 007　範囲指定　複数条件に合致する行を抽出する③</a></li>
+            <li><a href="chapter2.html#knock008">KNOCK 008　不一致　特定条件に合致しない行を抽出する（!=）</a></li>
+            <li><a href="chapter2.html#knock009">KNOCK 009　補集合　ド・モルガンの法則で書き換える</a></li>
+        </ul>
+
+        <h3>Chapter 3　あいまい条件</h3>
+        <ul>
+            <li><a href="chapter3.html#knock010">KNOCK 010　前方一致　データの前方一致で条件指定する</a></li>
+            <li><a href="chapter3.html#knock011">KNOCK 011　後方一致　データの後方一致で条件指定する</a></li>
+            <li><a href="chapter3.html#knock012">KNOCK 012　部分一致　データの部分一致で条件指定する</a></li>
+            <li><a href="chapter3.html#knock013">KNOCK 013　前方一致　正規表現の前方一致で条件指定する</a></li>
+            <li><a href="chapter3.html#knock014">KNOCK 014　後方一致　正規表現の後方一致で条件指定する</a></li>
+            <li><a href="chapter3.html#knock015">KNOCK 015　部分一致　正規表現の部分一致で条件指定する</a></li>
+            <li><a href="chapter3.html#knock016">KNOCK 016　フォーマット一致　特定のデータ書式で条件指定する</a></li>
+        </ul>
+
+        <h3>Chapter 4　ソート</h3>
+        <ul>
+            <li><a href="chapter4.html#knock017">KNOCK 017　並び替え　データを昇順に並べる</a></li>
+            <li><a href="chapter4.html#knock018">KNOCK 018　並び替え　データを降順に並べる</a></li>
+            <li><a href="chapter4.html#knock019">KNOCK 019　順位　順位付けする（同一順位あり）</a></li>
+            <li><a href="chapter4.html#knock020">KNOCK 020　順位　順位付けする（同一順位なし）</a></li>
+        </ul>
+
+        <h3>Chapter 5　集計</h3>
+        <ul>
+            <li><a href="chapter5.html#knock021">KNOCK 021　カウント　データの件数をカウントする</a></li>
+            <li><a href="chapter5.html#knock022">KNOCK 022　カウント　データのユニーク件数をカウントする</a></li>
+            <li><a href="chapter5.html#knock023">KNOCK 023　合計　対象データの合計値を算出する</a></li>
+            <li><a href="chapter5.html#knock024">KNOCK 024　Max/Min　対象データの最大値を求める</a></li>
+            <li><a href="chapter5.html#knock025">KNOCK 025　Max/Min　対象データの最小値を求める</a></li>
+            <li><a href="chapter5.html#knock026">KNOCK 026　Max/Min　集計結果に対する条件指定で絞り込む</a></li>
+            <li><a href="chapter5.html#knock027">KNOCK 027　統計量　対象データの平均値を求める</a></li>
+            <li><a href="chapter5.html#knock028">KNOCK 028　統計量　対象データの中央値を求める</a></li>
+            <li><a href="chapter5.html#knock029">KNOCK 029　統計量　対象データの最頻値を求める</a></li>
+            <li><a href="chapter5.html#knock030">KNOCK 030　統計量　対象データの分散を求める</a></li>
+            <li><a href="chapter5.html#knock031">KNOCK 031　統計量　対象データの標準偏差を求める</a></li>
+            <li><a href="chapter5.html#knock032">KNOCK 032　統計量　データのパーセンタイル値を求める</a></li>
+            <li><a href="chapter5.html#knock033">KNOCK 033　統計量　統計量に対する条件指定で絞り込む</a></li>
+        </ul>
+
+        <h3>Chapter 6　副問合せ</h3>
+        <ul>
+            <li><a href="chapter6.html#knock034">KNOCK 034　検索結果からのサブクエリ　検索結果から集計する</a></li>
+            <li><a href="chapter6.html#knock035">KNOCK 035　条件指定でのサブクエリ　検索結果を条件指定に使った副問合せを行う</a></li>
+        </ul>
+
+        <h3>Chapter 7　結合</h3>
+        <ul>
+            <li><a href="chapter7.html#knock036">KNOCK 036　内部結合　トランザクションとマスタを内部結合する</a></li>
+            <li><a href="chapter7.html#knock037">KNOCK 037　内部結合　マスタ同士を内部結合する</a></li>
+            <li><a href="chapter7.html#knock038">KNOCK 038　左外部結合　左外部結合でデータを残す</a></li>
+            <li><a href="chapter7.html#knock039">KNOCK 039　完全外部結合　完全外部結合ですべてのレコードを残す</a></li>
+            <li><a href="chapter7.html#knock040">KNOCK 040　クロス結合　クロス結合ですべてのレコードの組合せを作成する</a></li>
+            <li><a href="chapter7.html#knock041">KNOCK 041　自己結合による時系列のずらし　n件前のデータを結合する</a></li>
+            <li><a href="chapter7.html#knock042">KNOCK 042　自己結合による時系列のずらし　過去n件のデータを結合する</a></li>
+        </ul>
+
+        <h3>Chapter 8　縦横変換</h3>
+        <ul>
+            <li><a href="chapter8.html#knock043">KNOCK 043　縦から横への変換　縦持ちデータを横持ちデータに変換する</a></li>
+            <li><a href="chapter8.html#knock044">KNOCK 044　横から縦への変換　横持ちデータを縦持ちデータに変換する</a></li>
+        </ul>
+
+        <h3>Chapter 9　データ変換</h3>
+        <ul>
+            <li><a href="chapter9.html#knock045">KNOCK 045　日付型からの変換　日付型データを文字列データに変換する</a></li>
+            <li><a href="chapter9.html#knock046">KNOCK 046　日付型への変換　文字データを日付型データに変換する</a></li>
+            <li><a href="chapter9.html#knock047">KNOCK 047　日付型への変換　数値データを日付型データに変換する</a></li>
+            <li><a href="chapter9.html#knock048">KNOCK 048　日付型への変換　エポック秒（UNIX時間）を日付型データに変換する</a></li>
+            <li><a href="chapter9.html#knock049">KNOCK 049　日付要素の取り出し　日付データから特定の年だけ取り出す</a></li>
+            <li><a href="chapter9.html#knock050">KNOCK 050　日付要素の取り出し　日付データから特定の月だけ取り出す</a></li>
+            <li><a href="chapter9.html#knock051">KNOCK 051　日付要素の取り出し　日付データから特定の日だけ取り出す</a></li>
+            <li><a href="chapter9.html#knock052">KNOCK 052　二値化　数値データを二値（0と1）データに変換する</a></li>
+            <li><a href="chapter9.html#knock053">KNOCK 053　二値化　文字データを二値（0と1）データに変換する</a></li>
+            <li><a href="chapter9.html#knock054">KNOCK 054　カテゴリ化　テキストラベルからカテゴリデータを作成する</a></li>
+            <li><a href="chapter9.html#knock055">KNOCK 055　カテゴリ化　数値からカテゴリデータを作成する</a></li>
+            <li><a href="chapter9.html#knock056">KNOCK 056　カテゴリ化　件数の少ないカテゴリを適切なカテゴリに寄せる</a></li>
+            <li><a href="chapter9.html#knock057">KNOCK 057　カテゴリ化　カテゴリ同士を組合せた新たなカテゴリを作成する</a></li>
+            <li><a href="chapter9.html#knock058">KNOCK 058　ダミー変数化　ダミー変数（0と1）に変換する</a></li>
+        </ul>
+
+        <h3>Chapter 10　数値変換</h3>
+        <ul>
+            <li><a href="chapter10.html#knock059">KNOCK 059　正規化（z-score）　平均0、分散1に変換する</a></li>
+            <li><a href="chapter10.html#knock060">KNOCK 060　正規化（Min-Max normalization）　最小値0、最大値1に変換する</a></li>
+            <li><a href="chapter10.html#knock061">KNOCK 061　対数化　数値データを対数変換する（常用対数）</a></li>
+            <li><a href="chapter10.html#knock062">KNOCK 062　対数化　数値データを対数変換する（自然対数）</a></li>
+        </ul>
+
+        <h3>Chapter 11　四則演算</h3>
+        <ul>
+            <li><a href="chapter11.html#knock063">KNOCK 063　四則演算　数値を引き算する</a></li>
+            <li><a href="chapter11.html#knock064">KNOCK 064　四則演算　数値を割り算する</a></li>
+            <li><a href="chapter11.html#knock065">KNOCK 065　四則演算　除算結果に対して有効桁数未満を切り捨てる</a></li>
+            <li><a href="chapter11.html#knock066">KNOCK 066　小数の扱い　除算結果に対して有効桁数未満を四捨五入する</a></li>
+            <li><a href="chapter11.html#knock067">KNOCK 067　小数の扱い　除算結果に対して有効桁数未満を切り上げる</a></li>
+            <li><a href="chapter11.html#knock068">KNOCK 068　小数の扱い　乗算結果に対して有効桁数未満を切り捨てる</a></li>
+            <li><a href="chapter11.html#knock069">KNOCK 069　集計結果の演算　集計結果から割合を計算する</a></li>
+        </ul>
+
+        <h3>Chapter 12　日付型の計算</h3>
+        <ul>
+            <li><a href="chapter12.html#knock070">KNOCK 070　経過日数の計算　2つの日付から経過日数を計算する</a></li>
+            <li><a href="chapter12.html#knock071">KNOCK 071　経過日数の計算　2つの日付から経過月数を計算する</a></li>
+            <li><a href="chapter12.html#knock072">KNOCK 072　経過日数の計算　2つの日付から経過年数を計算する</a></li>
+            <li><a href="chapter12.html#knock073">KNOCK 073　経過時間の計算　2つの日付から経過時間をエポック秒で計算する</a></li>
+            <li><a href="chapter12.html#knock074">KNOCK 074　経過時間の計算　月曜日からの経過日数を計算する</a></li>
+        </ul>
+
+        <h3>Chapter 13～22（フルコース）</h3>
+        <ul>
+            <li><a href="chapter13-16.html#knock075">KNOCK 075～084：サンプリング、外れ値対応、欠損値処理など</a></li>
+            <li><a href="chapter17-22.html#knock085">KNOCK 085～100：座標データ、名寄せ、データ分割、ファイル入出力など</a></li>
+        </ul>
+
+        <h2>Appendix　Dockerを利用できない場合―CSVから100 本ノック環境を構築する方法</h2>
+        <ul>
+            <li><a href="appendix.html#a1">A.1　SQL用のデータ読み込み方法</a></li>
+            <li><a href="appendix.html#a2">A.2　Python用のデータ読み込み方法</a></li>
+            <li><a href="appendix.html#a3">A.3　R用のデータ読み込み方法</a></li>
+        </ul>
+
+        <hr style="margin-top: 40px; border: none; border-top: 2px solid #ddd;">
+        <p style="text-align: center; color: #666;">
+            <strong>GitHub Pages公開中</strong><br>
+            <a href="https://github.com/sawayamakouji/100n" target="_blank">GitHub リポジトリ</a>
+        </p>
+    </div>
+</body>
+</html>

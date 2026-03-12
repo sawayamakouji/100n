@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 6 - データサイエンス100本ノック</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1, h2 { color: #333; }
+        p { line-height: 1.6; }
+        pre { background: #f4f4f4; padding: 10px; border-radius: 5px; }
+        .container { max-width: 800px; margin: auto; }
+        a { text-decoration: none; color: #007bff; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html">← 目次に戻る</a>
+        <h1>Chapter 6　副問合せ</h1>
+
+        <h2 id="knock034">KNOCK 034　検索結果からのサブクエリ　検索結果から集計する</h2>
+        <p><strong>課題</strong>: レシート明細データから顧客ごとの売上合計を計算し、その平均値を求めよ。</p>
+        <p><strong>解説</strong>: サブクエリを使って、検索結果から さらに集計を行う。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT AVG(sub.total) FROM (SELECT customer_id, SUM(amount) AS total FROM receipt GROUP BY customer_id) AS sub;</code></pre>
+
+        <h2 id="knock035">KNOCK 035　条件指定でのサブクエリ　検索結果を条件指定に使った副問合せを行う</h2>
+        <p><strong>課題</strong>: 売上金額が1000以上のレコードが存在する顧客のデータを抽出せよ。</p>
+        <p><strong>解説</strong>: IN演算子やEXISTS演算子を使ってサブクエリの結果を条件に使用。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT * FROM customer WHERE customer_id IN (SELECT DISTINCT customer_id FROM receipt WHERE amount >= 1000);</code></pre>
+    </div>
+</body>
+</html>

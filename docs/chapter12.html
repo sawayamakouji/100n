@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 12 - データサイエンス100本ノック</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1, h2 { color: #333; }
+        p { line-height: 1.6; }
+        pre { background: #f4f4f4; padding: 10px; border-radius: 5px; }
+        .container { max-width: 800px; margin: auto; }
+        a { text-decoration: none; color: #007bff; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html">← 目次に戻る</a>
+        <h1>Chapter 12　日付型の計算</h1>
+
+        <h2 id="knock070">KNOCK 070　経過日数の計算　2つの日付から経過日数を計算する</h2>
+        <p><strong>課題</strong>: 売上日と本日の日付から経過日数を計算せよ。</p>
+        <p><strong>解説</strong>: 2つの日付を引くことで経過日数を取得。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT CURRENT_DATE - sales_ymd AS days_passed FROM receipt;</code></pre>
+
+        <h2 id="knock071">KNOCK 071　経過日数の計算　2つの日付から経過月数を計算する</h2>
+        <p><strong>課題</strong>: 売上日と本日から経過月数を計算せよ。</p>
+        <p><strong>解説</strong>: 年と月の差分から経過月数を計算。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT (EXTRACT(YEAR FROM CURRENT_DATE) - EXTRACT(YEAR FROM sales_ymd)) * 12 + (EXTRACT(MONTH FROM CURRENT_DATE) - EXTRACT(MONTH FROM sales_ymd)) AS months_passed FROM receipt;</code></pre>
+
+        <h2 id="knock072">KNOCK 072　経過日数の計算　2つの日付から経過年数を計算する</h2>
+        <p><strong>課題</strong>: 売上日と本日から経過年数を計算せよ。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT EXTRACT(YEAR FROM CURRENT_DATE) - EXTRACT(YEAR FROM sales_ymd) AS years_passed FROM receipt;</code></pre>
+
+        <h2 id="knock073">KNOCK 073　経過時間の計算　2つの日付から経過時間をエポック秒で計算する</h2>
+        <p><strong>課題</strong>: 2つのタイムスタンプからエポック秒での経過時間を計算せよ。</p>
+        <p><strong>解説</strong>: EXTRACT(EPOCH FROM ...)を使ってエポック秒に変換。</p>
+        <p><strong>解答例 (SQL - PostgreSQL)</strong>:</p>
+        <pre><code>SELECT EXTRACT(EPOCH FROM end_time - start_time) AS elapsed_seconds FROM logs;</code></pre>
+
+        <h2 id="knock074">KNOCK 074　経過時間の計算　月曜日からの経過日数を計算する</h2>
+        <p><strong>課題</strong>: 直近の月曜日からの経過日数を計算せよ。</p>
+        <p><strong>解説</strong>: DOW（曜日）を使って月曜日までの差分を計算。</p>
+        <p><strong>解答例 (SQL - PostgreSQL)</strong>:</p>
+        <pre><code>SELECT DATE_TRUNC('week', CURRENT_DATE) - CURRENT_DATE AS days_from_monday FROM receipt;</code></pre>
+    </div>
+</body>
+</html>
