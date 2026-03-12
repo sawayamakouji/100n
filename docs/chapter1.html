@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 1 - データサイエンス100本ノック</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1, h2 { color: #333; }
+        p { line-height: 1.6; }
+        pre { background: #f4f4f4; padding: 10px; border-radius: 5px; }
+        .container { max-width: 800px; margin: auto; }
+        a { text-decoration: none; color: #007bff; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html">← 目次に戻る</a>
+        <h1>Chapter 1　列に対する操作</h1>
+
+        <h2 id="knock001">KNOCK 001　全項目指定　全項目を指定行数抽出する</h2>
+        <p><strong>課題</strong>: レシート明細データ（receipt）から全項目を指定行数（10行）だけ抽出せよ。</p>
+        <p><strong>解説</strong>: データの全体像を把握するために、テーブルの全列を指定した行数だけ取得する。SQLではSELECT * で全列を指定し、LIMITで行数を制限する。これにより、データの構造や内容を素早く確認できる。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT * FROM receipt LIMIT 10;</code></pre>
+
+        <h2 id="knock002">KNOCK 002　列指定　特定の列を抽出する</h2>
+        <p><strong>課題</strong>: レシート明細データ（receipt）から顧客ID（customer_id）と売上日（sales_ymd）を抽出せよ。</p>
+        <p><strong>解説</strong>: 必要な列のみを選択することで、データ量を減らし、処理を効率化する。SELECT句に列名を指定する。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT customer_id, sales_ymd FROM receipt;</code></pre>
+
+        <h2 id="knock003">KNOCK 003　列名変更　指定列の列名を変更する</h2>
+        <p><strong>課題</strong>: レシート明細データ（receipt）から顧客ID（customer_id）を顧客ID（cid）、売上日（sales_ymd）を日付（date）に列名を変更して抽出せよ。</p>
+        <p><strong>解説</strong>: 列名を変更することで、可読性を向上させる。ASキーワードを使って別名を付ける。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT customer_id AS cid, sales_ymd AS date FROM receipt;</code></pre>
+    </div>
+</body>
+</html>
