@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appendix - データサイエンス100本ノック</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1, h2 { color: #333; }
+        p { line-height: 1.6; }
+        pre { background: #f4f4f4; padding: 10px; border-radius: 5px; }
+        .container { max-width: 800px; margin: auto; }
+        a { text-decoration: none; color: #007bff; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html">← 目次に戻る</a>
+        <h1>Appendix　Dockerを利用できない場合―CSVから100 本ノック環境を構築する方法</h1>
+
+        <h2 id="a1">A.1　SQL用のデータ読み込み方法</h2>
+        <p>Dockerを使わずにローカル環境でSQLを実行する場合、CSVファイルをSQLiteやPostgreSQLなどのデータベースにインポートします。</p>
+        <p><strong>SQLiteでのインポート例</strong>:</p>
+        <pre><code>sqlite3 mydata.db
+.mode csv
+.import receipt.csv receipt
+.import customer.csv customer</code></pre>
+
+        <p><strong>PostgreSQLでのインポート例</strong>:</p>
+        <pre><code>COPY receipt FROM 'receipt.csv' WITH CSV HEADER;
+COPY customer FROM 'customer.csv' WITH CSV HEADER;</code></pre>
+
+        <h2 id="a2">A.2　Python用のデータ読み込み方法</h2>
+        <p>Pythonではpandasライブラリを使ってCSVファイルを読み込みます。</p>
+        <p><strong>Python実装例</strong>:</p>
+        <pre><code>import pandas as pd
+
+receipt = pd.read_csv('receipt.csv')
+customer = pd.read_csv('customer.csv')
+
+print(receipt.head())
+print(customer.head())</code></pre>
+
+        <h2 id="a3">A.3　R用のデータ読み込み方法</h2>
+        <p>Rではbase関数またはtidyverseパッケージを使ってCSVファイルを読み込みます。</p>
+        <p><strong>R実装例</strong>:</p>
+        <pre><code>receipt <- read.csv('receipt.csv')
+customer <- read.csv('customer.csv')
+
+head(receipt)
+head(customer)</code></pre>
+
+        <p>または tidyverseの readr パッケージを使用：</p>
+        <pre><code>library(readr)
+
+receipt <- read_csv('receipt.csv')
+customer <- read_csv('customer.csv')
+
+head(receipt)
+head(customer)</code></pre>
+
+        <hr style="margin-top: 40px; border: none; border-top: 1px solid #ddd;">
+        <p style="text-align: center; margin-top: 20px;">
+            <a href="index.html">← 目次に戻る</a>
+        </p>
+    </div>
+</body>
+</html>

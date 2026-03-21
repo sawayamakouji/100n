@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 7 - データサイエンス100本ノック</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1, h2 { color: #333; }
+        p { line-height: 1.6; }
+        pre { background: #f4f4f4; padding: 10px; border-radius: 5px; }
+        .container { max-width: 800px; margin: auto; }
+        a { text-decoration: none; color: #007bff; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html">← 目次に戻る</a>
+        <h1>Chapter 7　結合</h1>
+
+        <h2 id="knock036">KNOCK 036　内部結合　トランザクションとマスタを内部結合する</h2>
+        <p><strong>課題</strong>: レシート明細データ（receipt）と顧客マスタデータ（customer）をINNER JOINし、両方に存在するレコードのみ抽出せよ。</p>
+        <p><strong>解説</strong>: INNER JOINを使ってトランザクションテーブルとマスタテーブルを結合。両方に存在するレコードのみが返される。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT r.*, c.customer_name FROM receipt r INNER JOIN customer c ON r.customer_id = c.customer_id;</code></pre>
+
+        <h2 id="knock037">KNOCK 037　内部結合　マスタ同士を内部結合する</h2>
+        <p><strong>課題</strong>: 店舗マスタ（store）と商品マスタ（product）をINNER JOINせよ。</p>
+        <p><strong>解説</strong>: 複数のマスタテーブルどうしの内部結合。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT s.store_cd, p.product_cd FROM store s INNER JOIN product p ON s.store_cd = p.store_cd;</code></pre>
+
+        <h2 id="knock038">KNOCK 038　左外部結合　左外部結合でデータを残す</h2>
+        <p><strong>課題</strong>: レシート明細データ（receipt）を左側にして顧客マスタデータ（customer）とLEFT JOINし、すべてのレシートレコードを残せ。</p>
+        <p><strong>解説</strong>: LEFT JOINを使うと、左側テーブルのすべてのレコードが保持される。右側に対応がなければNULL。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT r.*, c.customer_name FROM receipt r LEFT JOIN customer c ON r.customer_id = c.customer_id;</code></pre>
+
+        <h2 id="knock039">KNOCK 039　完全外部結合　完全外部結合ですべてのレコードを残す</h2>
+        <p><strong>課題</strong>: レシート明細データ（receipt）と顧客マスタデータ（customer）をFULL OUTER JOINし、どちらにも存在するすべてのレコードを抽出せよ。</p>
+        <p><strong>解説</strong>: FULL OUTER JOINを使うと、両テーブルのすべてのレコードが保持される。対応がなければNULL。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT r.*, c.customer_name FROM receipt r FULL OUTER JOIN customer c ON r.customer_id = c.customer_id;</code></pre>
+
+        <h2 id="knock040">KNOCK 040　クロス結合　クロス結合ですべてのレコードの組合せを作成する</h2>
+        <p><strong>課題</strong>: 店舗マスタ（store）と商品マスタ（product）をCROSS JOINし、すべてのレコードの組み合わせを作成せよ。</p>
+        <p><strong>解説</strong>: CROSS JOINはカルテシアン積を生成。結合条件を指定しないため、全組み合わせが作成される。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT s.store_cd, p.product_cd FROM store s CROSS JOIN product p;</code></pre>
+
+        <h2 id="knock041">KNOCK 041　自己結合による時系列のずらし　n件前のデータを結合する</h2>
+        <p><strong>課題</strong>: レシート明細データを自己結合し、各レコードの1件前のレコードの情報を追加せよ。</p>
+        <p><strong>解説</strong>: 自己結合（SELF JOIN）を使って、テーブルを自分自身と結合し、時系列データをずらす。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT r1.*, r2.amount AS prev_amount FROM receipt r1 LEFT JOIN receipt r2 ON r1.receipt_id = r2.receipt_id + 1;</code></pre>
+
+        <h2 id="knock042">KNOCK 042　自己結合による時系列のずらし　過去n件のデータを結合する</h2>
+        <p><strong>課題</strong>: レシート明細データを自己結合し、過去3件のレコード情報を追加せよ。</p>
+        <p><strong>解説</strong>: 複数の自己結合またはウィンドウ関数を使って、過去n件のデータを取得。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT r1.receipt_id, r1.amount, LAG(r1.amount, 1) OVER (ORDER BY r1.receipt_id) AS prev1, LAG(r1.amount, 2) OVER (ORDER BY r1.receipt_id) AS prev2, LAG(r1.amount, 3) OVER (ORDER BY r1.receipt_id) AS prev3 FROM receipt r1;</code></pre>
+
+        <hr style="margin-top: 40px; border: none; border-top: 1px solid #ddd;">
+        <p style="text-align: center; margin-top: 20px;">
+            <a href="index.html">← 目次に戻る</a>
+        </p>
+    </div>
+</body>
+</html>

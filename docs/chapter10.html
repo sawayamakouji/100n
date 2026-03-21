@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 10 - データサイエンス100本ノック</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1, h2 { color: #333; }
+        p { line-height: 1.6; }
+        pre { background: #f4f4f4; padding: 10px; border-radius: 5px; }
+        .container { max-width: 800px; margin: auto; }
+        a { text-decoration: none; color: #007bff; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html">← 目次に戻る</a>
+        <h1>Chapter 10　数値変換</h1>
+
+        <h2 id="knock059">KNOCK 059　正規化（z-score）　平均0、分散1に変換する</h2>
+        <p><strong>課題</strong>: 売上金額をZ-score正規化せよ。</p>
+        <p><strong>解説</strong>: (値 - 平均) / 標準偏差 の公式で正規化。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT (amount - AVG(amount) OVER ()) / STDDEV_POP(amount) OVER () AS amount_zscore FROM receipt;</code></pre>
+
+        <h2 id="knock060">KNOCK 060　正規化（Min-Max normalization）　最小値0、最大値1に変換する</h2>
+        <p><strong>課題</strong>: 売上金額をMin-Max正規化せよ。</p>
+        <p><strong>解説</strong>: (値 - 最小値) / (最大値 - 最小値) の公式で正規化。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT (amount - MIN(amount) OVER ()) / (MAX(amount) OVER () - MIN(amount) OVER ()) AS amount_minmax FROM receipt;</code></pre>
+
+        <h2 id="knock061">KNOCK 061　対数化　数値データを対数変換する（常用対数）</h2>
+        <p><strong>課題</strong>: 売上金額を常用対数（log10）に変換せよ。</p>
+        <p><strong>解説</strong>: LOG10()関数で常用対数に変換。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT LOG10(amount) AS amount_log10 FROM receipt;</code></pre>
+
+        <h2 id="knock062">KNOCK 062　対数化　数値データを対数変換する（自然対数）</h2>
+        <p><strong>課題</strong>: 売上金額を自然対数（ln）に変換せよ。</p>
+        <p><strong>解説</strong>: LN()またはLOG()関数で自然対数に変換。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT LN(amount) AS amount_ln FROM receipt;</code></pre>
+
+        <hr style="margin-top: 40px; border: none; border-top: 1px solid #ddd;">
+        <p style="text-align: center; margin-top: 20px;">
+            <a href="index.html">← 目次に戻る</a>
+        </p>
+    </div>
+</body>
+</html>

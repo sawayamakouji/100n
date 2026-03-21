@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 2：はじめてのSQL | DuckDB初心者ガイド</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f7fa;
+            color: #333;
+            line-height: 1.7;
+        }
+        .container { 
+            max-width: 900px; 
+            margin: 0 auto; 
+            padding: 40px 20px;
+        }
+        header {
+            margin-bottom: 40px;
+        }
+        h1 { 
+            font-size: 2em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+        .breadcrumb {
+            color: #999;
+            font-size: 0.9em;
+            margin-bottom: 30px;
+        }
+        .breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        h2 { 
+            font-size: 1.5em;
+            font-weight: 600;
+            margin-top: 45px;
+            margin-bottom: 20px;
+            color: #333;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        h3 {
+            font-size: 1.2em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: #555;
+        }
+        p {
+            margin-bottom: 15px;
+        }
+        .content {
+            background: white;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .step-box {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 6px;
+        }
+        .command {
+            background: #f0f0f0;
+            color: #333;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.95em;
+        }
+        .output {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+            color: #333;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        .info {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        .scenario-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        .scenario-box strong {
+            color: #1976d2;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        table th {
+            background: #f5f5f5;
+            font-weight: 600;
+        }
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        .tip {
+            background: #fff9e6;
+            border-left: 4px solid #ffb300;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        .nav-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border: 2px solid #667eea;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+        .nav-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+        code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">← ガイドトップに戻る</a>
+        </div>
+
+        <header>
+            <h1>Chapter 2：はじめてのSQL — 商品情報を調査する</h1>
+            <p style="color: #666; margin-top: 10px;">予想時間：20分</p>
+        </header>
+
+        <div class="content">
+            <h2>2.1 サンプルデータについて</h2>
+            <p>スーパーマーケット「データマート田中」の商品テーブルを使用します。以下のような情報が含まれています：</p>
+
+            <table>
+                <tr>
+                    <th>列名</th>
+                    <th>説明</th>
+                    <th>データ例</th>
+                </tr>
+                <tr>
+                    <td>product_id</td>
+                    <td>商品ID（識別番号）</td>
+                    <td>101, 102, 103...</td>
+                </tr>
+                <tr>
+                    <td>product_name</td>
+                    <td>商品の名前</td>
+                    <td>玉ねぎ、コーラ、食パン...</td>
+                </tr>
+                <tr>
+                    <td>category</td>
+                    <td>商品のカテゴリ</td>
+                    <td>食品（生鮮）、飲料、パン...</td>
+                </tr>
+                <tr>
+                    <td>price</td>
+                    <td>商品の値段（円）</td>
+                    <td>98, 200, 350...</td>
+                </tr>
+                <tr>
+                    <td>stock</td>
+                    <td>在庫数</td>
+                    <td>50, 100, 200...</td>
+                </tr>
+            </table>
+
+            <h2>2.2 テストデータを準備しよう</h2>
+            <div class="scenario-box">
+                <strong>📊 状況：</strong> 経営層から「商品情報を調べて、値段や在庫の状況を教えてほしい」と言われました。
+            </div>
+
+            <p>DuckDBを起動して、以下のコマンドでサンプルデータを作成してください：</p>
+            <div class="command">duckdb beginner.duckdb</div>
+            <p><strong>⌨️ CLIで貼り付けるときのコツ：</strong> プロンプトは <code>D&gt;</code> や <code>D (no default database)&gt;</code> のように表示されますが、この文字列は入力部分ではなく表示なので気にせず貼り付けましょう。複数行のSQLをコピーしてプロンプトに貼り付け、最後にEnterキーを押すとまとめて実行されます。
+
+            <p style="margin-top: 20px; margin-bottom: 20px;"><strong>データの準備方法は2つあります：</strong></p>
+
+            <h3>方法1：CSVファイルから直接読み込む（推奨）</h3>
+            <p>
+                <a href="data/products.csv" download style="color: #667eea; text-decoration: underline;">products.csv をダウンロード</a>
+                してから、DuckDBプロンプトで以下を実行：
+            </p>
+            <div class="command">CREATE TABLE products AS SELECT * FROM 'products.csv';</div>
+
+            <p style="margin-top: 15px; font-size: 0.9em; color: #666;">
+                ※ products.csvを同じディレクトリに配置してから実行してください
+            </p>
+
+            <h3>方法2：SQLで直接作成する</h3>
+            <p>CSVファイルを使わない場合は、以下のコマンドをコピペして、サンプルデータを作成：</p>
+            <div class="command">CREATE TABLE products AS
+SELECT * FROM (
+  VALUES
+    (101, '玉ねぎ', '食品（生鮮）', 98, 150),
+    (102, 'トマト', '食品（生鮮）', 128, 120),
+    (103, 'コーラ 1.5L', '飲料', 178, 200),
+    (104, 'アップルジュース', '飲料', 149, 180),
+    (105, '食パン', 'パン', 198, 100),
+    (106, 'クロワッサン', 'パン', 150, 80),
+    (107, 'チョコレート', 'お菓子', 98, 250),
+    (108, 'ポテトチップス', 'お菓子', 148, 200),
+    (109, '牛乳 1L', '乳製品', 198, 160),
+    (110, 'チーズ', '乳製品', 320, 90)
+) AS t(product_id, product_name, category, price, stock);
+</div>
+            <div class="success">
+                <strong>✓ 成功：</strong> テーブルが作成されました。
+            </div>
+
+            <h2>2.3 最初のSQLクエリ：全行を表示する</h2>
+            <p>「全ての商品情報が見たい」という時は、<code>SELECT *</code>を使います。</p>
+            <div class="command">SELECT * FROM products;</div>
+
+            <p>以下のような結果が表示されます：</p>
+            <div class="output">product_id | product_name | category | price | stock |        
+-----------+--------------+----------+-------+-------+
+101        | 玉ねぎ         | 食品（生鮮）| 98   | 150   |
+102        | トマト         | 食品（生鮮）| 128  | 120   |
+103        | コーラ 1.5L    | 飲料      | 178  | 200   |
+...</div>
+
+            <div class="info">
+                <strong>💡 ポイント：</strong> <code>SELECT *</code> は「すべての列を見たい」という意味です。<code>*</code> は「全て」を表すワイルドカード。
+            </div>
+
+            <h2>2.4 特定の列だけ見たい場合</h2>
+            <p>全ての列は必要なくて、「商品名と値段だけが知りたい」という場合は、列名を指定します：</p>
+            <div class="command">SELECT product_name, price FROM products;</div>
+
+            <p>結果：</p>
+            <div class="output">product_name      | price
+                -----------+-------
+玉ねぎ                 | 98
+トマト                 | 128
+コーラ 1.5L             | 178
+...</div>
+
+            <h2>2.5 WHERE 句で条件指定：特定の商品を抽出</h2>
+            <div class="scenario-box">
+                <strong>📊 課題：</strong> 経営層が「200円以上の商品は何ですか？」と聞いています。
+            </div>
+
+            <p>WHERE句を使うと、条件に合う行だけ抽出できます：</p>
+            <div class="command">SELECT product_name, price FROM products WHERE price >= 200;</div>
+
+            <p>結果：</p>
+            <div class="output">product_name      | price
+コーラ 1.5L       | 200
+チーズ            | 320</div>
+
+            <div class="info">
+                <strong>💡 ポイント：</strong> <code>WHERE price >= 200</code> は「値段が200以上」という条件です。<code>>=</code> は「以上」を意味します。
+            </div>
+
+            <h2>2.6 複数の条件を組み合わせる</h2>
+            <div class="scenario-box">
+                <strong>📊 課題：</strong> 「パンカテゴリで、150円以上の商品は？」
+            </div>
+
+            <p>複数の条件を使うときは、<code>AND</code>をつなぎます：</p>
+            <div class="command">SELECT product_name, category, price 
+FROM products 
+WHERE category = 'パン' AND price >= 150;</div>
+
+            <p>結果：</p>
+            <div class="output">product_name | category | price
+食パン       | パン     | 198
+クロワッサン | パン     | 150</div>
+
+            <h2>2.7 ORDER BY で並べ替え</h2>
+            <p>結果を値段の高い順で並べ替えたい場合：</p>
+            <div class="command">SELECT product_name, price 
+FROM products 
+ORDER BY price DESC;</div>
+
+            <p><code>DESC</code> は「降順」（大きい順）。<code>ASC</code>で「昇順」（小さい順）になります。</p>
+
+            <h2>2.8 クイズ：自分でSQLを書いてみよう</h2>
+            <div class="scenario-box">
+                <strong>📊 課題：</strong> 「乳製品の在庫数で降順に並べた結果を表示してください」
+            </div>
+
+            <p>ヒント：<code>category = '乳製品'</code> と <code>ORDER BY stock DESC</code> を組み合わせます。</p>
+
+            <p>答え：</p>
+            <div class="command">SELECT product_name, stock 
+FROM products 
+WHERE category = '乳製品' 
+ORDER BY stock DESC;</div>
+
+            <h2>2.9 次のステップへ</h2>
+            <p>これまでに学んだSQLの基礎は、次のChapterでさらに応用の幅が広がります。Chapter 3では、複数の行をまとめて集計する方法を学びます。</p>
+
+            <h2>💡 TIPS：AIチャットで応用例を探索</h2>
+            <p>「同じテーブルで列を追加するSQL」「データを正規化するクエリ」など、チャットAIに聞くとコードと解説を返してくれます。自分で考える材料になるので積極的に使いましょう。</p>
+
+            <div class="navigation">
+                <a href="1-setup.html" class="nav-btn">← Chapter 1に戻る</a>
+                <a href="3-sales-analysis.html" class="nav-btn">Chapter 3: 売上分析 →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 13-22 - データサイエンス100本ノック</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1, h2 { color: #333; }
+        p { line-height: 1.6; }
+        pre { background: #f4f4f4; padding: 10px; border-radius: 5px; }
+        .container { max-width: 800px; margin: auto; }
+        a { text-decoration: none; color: #007bff; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html">← 目次に戻る</a>
+        <h1>Chapter 13　サンプリング</h1>
+
+        <h2 id="knock075">KNOCK 075　ランダム　ランダムサンプリングを行う（単純無作為抽出）</h2>
+        <p><strong>課題</strong>: レシート明細データからランダムに10%のレコードを抽出せよ。</p>
+        <p><strong>解説</strong>: RANDOM()関数を使ってランダムサンプリング。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT * FROM receipt WHERE RANDOM() < 0.1;</code></pre>
+
+        <h2 id="knock076">KNOCK 076　層化　カテゴリの割合に応じたサンプリングを行う（層化抽出）</h2>
+        <p><strong>課題</strong>: 顧客属性ごとに全体の10%をサンプリングせよ。</p>
+        <p><strong>解説</strong>: GROUP BYでカテゴリごとにサンプリング。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT * FROM receipt WHERE ROW_NUMBER() OVER (PARTITION BY customer_type ORDER BY RANDOM()) / COUNT(*) OVER (PARTITION BY customer_type) < 0.1;</code></pre>
+
+        <h1>Chapter 14　外れ値・異常値</h1>
+
+        <h2 id="knock077">KNOCK 077　外れ値除外　統計的に外れ値を除外する（3σ外の除外）</h2>
+        <p><strong>課題</strong>: 売上金額の平均 ± 3σ の範囲外のレコードを除外せよ。</p>
+        <p><strong>解説</strong>: 3シグマ法で外れ値を検出。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT * FROM receipt WHERE amount BETWEEN (AVG(amount) - 3 * STDDEV_POP(amount)) OVER () AND (AVG(amount) + 3 * STDDEV_POP(amount)) OVER ();</code></pre>
+
+        <h2 id="knock078">KNOCK 078　外れ値除外　統計的に外れ値を除外する（IQR1.5倍）</h2>
+        <p><strong>課題</strong>: IQR法を使って外れ値を除外せよ。</p>
+        <p><strong>解説</strong>: 四分位範囲（IQR）の1.5倍を超える値を除外。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT * FROM ( SELECT *, PERCENTILE_CONT(0.25) WITHIN GROUP (ORDER BY amount) OVER () AS q1, PERCENTILE_CONT(0.75) WITHIN GROUP (ORDER BY amount) OVER () AS q3 FROM receipt ) AS sq WHERE amount BETWEEN q1 - 1.5 * (q3 - q1) AND q3 + 1.5 * (q3 - q1);</code></pre>
+
+        <h1>Chapter 15　欠損値</h1>
+
+        <h2 id="knock079">KNOCK 079　欠損列状況確認　欠損値がある列を確認する</h2>
+        <p><strong>課題</strong>: 各列の欠損値（NULL）の件数を確認せよ。</p>
+        <p><strong>解説</strong>: COUNT(*)からCOUNT(column)を引いて欠損値をカウント。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT COUNT(*) - COUNT(column1) AS missing_count FROM receipt;</code></pre>
+
+        <h2 id="knock080">KNOCK 080　欠損レコード削除　欠損値があるレコードを削除する</h2>
+        <p><strong>課題</strong>: 欠損値を含むレコードを削除せよ。</p>
+        <p><strong>解説</strong>: IS NOT NULLで欠損値を除外。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT * FROM receipt WHERE column1 IS NOT NULL AND column2 IS NOT NULL;</code></pre>
+
+        <h2 id="knock081">KNOCK 081　数値補完（平均値）　平均値を用いて欠損値を補完する</h2>
+        <p><strong>課題</strong>: 欠損値を平均値で補完せよ。</p>
+        <p><strong>解説</strong>: COALESCE()で欠損値を平均値に置き換え。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT COALESCE(amount, AVG(amount) OVER ()) AS amount FROM receipt;</code></pre>
+
+        <h2 id="knock082">KNOCK 082　数値補完（中央値）　中央値を用いて欠損値を補完する</h2>
+        <p><strong>課題</strong>: 欠損値を中央値で補完せよ。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT COALESCE(amount, PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY amount) OVER ()) AS amount FROM receipt;</code></pre>
+
+        <h2 id="knock083">KNOCK 083　数値補完（カテゴリごとの中央値）　カテゴリごとに算出した中央値で欠損値を補完する</h2>
+        <p><strong>課題</strong>: 顧客属性ごとの中央値で欠損値を補完せよ。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT COALESCE(amount, PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY amount) OVER (PARTITION BY customer_type)) AS amount FROM receipt;</code></pre>
+
+        <h1>Chapter 16　除算エラー対応</h1>
+
+        <h2 id="knock084">KNOCK 084　0で代替　分母が欠損値や0の場合でも除算結果データを作成する</h2>
+        <p><strong>課題</strong>: ゼロ除算が発生しないようにせよ。</p>
+        <p><strong>解説</strong>: CASE文やNULLIFで0除算を処理。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT CASE WHEN quantity = 0 THEN 0 ELSE amount / quantity END AS unit_price FROM receipt;</code></pre>
+
+        <hr style="margin-top: 40px; border: none; border-top: 1px solid #ddd;">
+        <p style="text-align: center; margin-top: 20px;">
+            <a href="index.html">← 目次に戻る</a>
+        </p>
+    </div>
+</body>
+</html>

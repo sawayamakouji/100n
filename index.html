@@ -5,75 +5,122 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>データサイエンス100本ノック（構造化データ加工編）</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 20px; }
-        h1, h2, h3 { color: #333; }
-        ul { list-style-type: none; }
-        li { margin: 5px 0; }
-        a { text-decoration: none; color: #007bff; }
-        a:hover { text-decoration: underline; }
-        .container { max-width: 800px; margin: auto; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            background: #fff;
+            color: #333;
+            line-height: 1.8;
+        }
+        .container { 
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 100px 20px;
+            text-align: center;
+        }
+        h1 { 
+            font-size: 3em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+        .subtitle { 
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 50px;
+            font-weight: 400;
+        }
+        a {
+            text-decoration: none;
+            color: #333;
+            border-bottom: 2px solid #333;
+            transition: all 0.2s ease;
+            display: inline-block;
+            padding-bottom: 4px;
+        }
+        a:hover {
+            opacity: 0.6;
+        }
+        .cta-button {
+            font-size: 1.1em;
+            border: 1px solid #333;
+            padding: 12px 30px;
+            border-radius: 0;
+            border-bottom: 2px solid #333;
+            margin-bottom: 80px;
+            background: transparent;
+        }
+        .features {
+            text-align: left;
+            margin-top: 60px;
+            padding-top: 60px;
+            border-top: 1px solid #e5e5e5;
+        }
+        .features h2 {
+            font-size: 0.9em;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        .features ul {
+            list-style: none;
+        }
+        .features li {
+            margin-bottom: 20px;
+            color: #555;
+            font-size: 1em;
+        }
+        .footer {
+            margin-top: 100px;
+            padding-top: 40px;
+            border-top: 1px solid #e5e5e5;
+            color: #999;
+            font-size: 0.9em;
+        }
+        .footer a {
+            color: #999;
+            border-bottom: 1px solid #999;
+        }
+        .footer a:hover {
+            opacity: 0.6;
+        }
     </style>
+    <script>
+        // オプション: 3秒後に自動遷移
+        // window.addEventListener('load', function() {
+        //     setTimeout(function() {
+        //         window.location.href = 'docs/index.html';
+        //     }, 3000);
+        // });
+    </script>
 </head>
 <body>
     <div class="container">
-        <h1>データサイエンス100本ノック（構造化データ加工編）目次</h1>
+        <h1>データサイエンス<br>100本ノック</h1>
+        <p class="subtitle">SQLを使った構造化データ加工の実践ガイド</p>
 
-        <h2>Part 1　データサイエンス100本ノック（構造化データ加工編）とは何か</h2>
-        <ul>
-            <li><a href="part1.html#11">1.1　データサイエンティストが必要とされる社会背景</a></li>
-            <li><a href="part1.html#12">1.2　100本ノックの狙い</a></li>
-            <li><a href="part1.html#13">1.3　100本ノックのの問題構成とその意図</a></li>
-            <li><a href="part1.html#14">1.4　100本ノックの提供コンテンツ</a></li>
-            <li><a href="part1.html#15">1.5　本書の見方</a></li>
-        </ul>
+        <a href="docs/index.html" class="cta-button">コースを始める</a>
 
-        <h2>Part 2　100本ノック環境のセットアップと利用方法</h2>
-        <ul>
-            <li><a href="part2.html#21">2.1　100 本ノック環境について</a></li>
-            <li><a href="part2.html#22">2.2　100本ノック環境を動かすために必要なリソースやソフトウェア</a></li>
-            <li><a href="part2.html#23">2.3　Dockerのインストール</a></li>
-            <li><a href="part2.html#24">2.4　Docker Desktopの起動</a></li>
-            <li><a href="part2.html#25">2.5　100本ノック環境の取得</a></li>
-            <li><a href="part2.html#26">2.6　100本ノック環境の起動</a></li>
-        </ul>
+        <p style="margin-bottom: 30px; font-size: 0.95em; color: #666;">
+            初めてですか？ <a href="guide/index.html" style="border-bottom: 1px solid #999; color: #666;">DuckDB初心者ガイド</a>から始めましょう
+        </p>
 
-        <h2>Part 3　データサイエンス100 本ノック（構造化データ加工編）</h2>
-        <h3>Chapter 1　列に対する操作</h3>
-        <ul>
-            <li><a href="chapter1.html#knock001">KNOCK 001　全項目指定　全項目を指定行数抽出する</a></li>
-            <li><a href="chapter1.html#knock002">KNOCK 002　列指定　特定の列を抽出する</a></li>
-            <li><a href="chapter1.html#knock003">KNOCK 003　列名変更　指定列の列名を変更する</a></li>
-        </ul>
+        <div class="features">
+            <h2>特徴</h2>
+            <ul>
+                <li><strong>100個の実践課題</strong> — 初級から応用まで体系的に学習</li>
+                <li><strong>SQL中心のカリキュラム</strong> — 実務で使える基本から高度なテクニック</li>
+                <li><strong>詳細なコード例</strong> — 各課題に解説と解答例を掲載</li>
+                <li><strong>22章構成</strong> — 列操作から実務応用まで</li>
+            </ul>
+        </div>
 
-        <h3>Chapter 2　行に対する操作</h3>
-        <ul>
-            <li><a href="chapter2.html#knock004">KNOCK 004　単一条件　特定条件に合致する行を抽出（=、>、<）</a></li>
-            <li><a href="chapter2.html#knock005">KNOCK 005　複数条件　複数条件に合致する行を抽出する①</a></li>
-            <li><a href="chapter2.html#knock006">KNOCK 006　複数条件　複数条件に合致する行を抽出する②</a></li>
-            <li><a href="chapter2.html#knock007">KNOCK 007　範囲指定　複数条件に合致する行を抽出する③</a></li>
-            <li><a href="chapter2.html#knock008">KNOCK 008　不一致　特定条件に合致しない行を抽出する（!=）</a></li>
-            <li><a href="chapter2.html#knock009">KNOCK 009　補集合　ド・モルガンの法則で書き換える</a></li>
-        </ul>
-
-        <!-- 他のChapterも同様に追加 -->
-        <p>... (他のChapterは省略。実際には全て追加)</p>
-
-        <h2>Appendix　Dockerを利用できない場合―CSVから100 本ノック環境を構築する方法</h2>
-        <ul>
-            <li><a href="appendix.html#a1">A.1　SQL用のデータ読み込み方法</a></li>
-            <li><a href="appendix.html#a2">A.2　Python用のデータ読み込み方法</a></li>
-            <li><a href="appendix.html#a3">A.3　R用のデータ読み込み方法</a></li>
-        </ul>
-
-        <h2>索引</h2>
-        <ul>
-            <li><a href="index.html">索引</a></li>
-        </ul>
-
-        <h2>綴込付録「データサイエンス100本ノック（構造化データ加工編）ER図」</h2>
-        <ul>
-            <li><a href="er_diagram.html">ER図</a></li>
-        </ul>
+        <div class="footer">
+            <a href="https://github.com/sawayamakouji/100n" target="_blank">GitHub</a> · 2026
+        </div>
     </div>
 </body>
 </html>

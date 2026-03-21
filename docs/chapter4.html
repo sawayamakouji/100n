@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 4 - データサイエンス100本ノック</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1, h2 { color: #333; }
+        p { line-height: 1.6; }
+        pre { background: #f4f4f4; padding: 10px; border-radius: 5px; }
+        .container { max-width: 800px; margin: auto; }
+        a { text-decoration: none; color: #007bff; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html">← 目次に戻る</a>
+        <h1>Chapter 4　ソート</h1>
+
+        <h2 id="knock017">KNOCK 017　並び替え　データを昇順に並べる</h2>
+        <p><strong>課題</strong>: レシート明細データから全レコードを売上金額（amount）の昇順で並べよ。</p>
+        <p><strong>解説</strong>: ORDER BY句を使ってデータを昇順（DES）でソート。ASCが明示的でない場合のデフォルト。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT * FROM receipt ORDER BY amount ASC;</code></pre>
+
+        <h2 id="knock018">KNOCK 018　並び替え　データを降順に並べる</h2>
+        <p><strong>課題</strong>: レシート明細データから全レコードを売上金額（amount）の降順で並べよ。</p>
+        <p><strong>解説</strong>: ORDER BY句でDESCキーワードを使って降順にソート。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT * FROM receipt ORDER BY amount DESC;</code></pre>
+
+        <h2 id="knock019">KNOCK 019　順位　順位付けする（同一順位あり）</h2>
+        <p><strong>課題</strong>: レシート明細データから顧客ID（customer_id）、売上金額（amount）、および順位を表示し、同一の金額は同じ順位にせよ。</p>
+        <p><strong>解説</strong>: RANK()ウィンドウ関数を使って順位付け。同じ値は同じ順位になり、次の順位はスキップ。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT customer_id, amount, RANK() OVER (ORDER BY amount DESC) AS rank FROM receipt;</code></pre>
+
+        <h2 id="knock020">KNOCK 020　順位　順位付けする（同一順位なし）</h2>
+        <p><strong>課題</strong>: レシート明細データから顧客ID、売上金額、および順位を表示し、同一の金額でも異なる順位にせよ。</p>
+        <p><strong>解説</strong>: DENSE_RANK()ウィンドウ関数を使った順位付け。連番で順位が付く（スキップなし）。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT customer_id, amount, DENSE_RANK() OVER (ORDER BY amount DESC) AS dense_rank FROM receipt;</code></pre>
+        <hr style="margin-top: 40px; border: none; border-top: 1px solid #ddd;">
+        <p style="text-align: center; margin-top: 20px;">
+            <a href="index.html">← 目次に戻る</a>
+        </p>    </div>
+</body>
+</html>

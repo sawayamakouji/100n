@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 8 - データサイエンス100本ノック</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1, h2 { color: #333; }
+        p { line-height: 1.6; }
+        pre { background: #f4f4f4; padding: 10px; border-radius: 5px; }
+        .container { max-width: 800px; margin: auto; }
+        a { text-decoration: none; color: #007bff; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html">← 目次に戻る</a>
+        <h1>Chapter 8　縦横変換</h1>
+
+        <h2 id="knock043">KNOCK 043　縦から横への変換　縦持ちデータを横持ちデータに変換する</h2>
+        <p><strong>課題</strong>: 売上データを縦持ちから横持ちに変換せよ。</p>
+        <p><strong>解説</strong>: PIVOTやCASE文を使って、データを行方向から列方向に変換。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT customer_id, 
+       SUM(CASE WHEN product_id = 'P001' THEN amount ELSE 0 END) AS P001,
+       SUM(CASE WHEN product_id = 'P002' THEN amount ELSE 0 END) AS P002
+FROM receipt
+GROUP BY customer_id;</code></pre>
+
+        <h2 id="knock044">KNOCK 044　横から縦への変換　横持ちデータを縦持ちデータに変換する</h2>
+        <p><strong>課題</strong>: 横持ちデータを縦持ちに変換せよ。</p>
+        <p><strong>解説</strong>: UNPIVOTやUNIONを使ってデータを列方向から行方向に変換。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT customer_id, 'P001' AS product_id, p001 AS amount FROM sales
+UNION ALL
+SELECT customer_id, 'P002' AS product_id, p002 AS amount FROM sales;</code></pre>
+
+        <hr style="margin-top: 40px; border: none; border-top: 1px solid #ddd;">
+        <p style="text-align: center; margin-top: 20px;">
+            <a href="index.html">← 目次に戻る</a>
+        </p>
+    </div>
+</body>
+</html>

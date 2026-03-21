@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DuckDB初心者ガイド - スーパーマーケット分析で学ぶSQL</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .container { 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            padding: 60px 20px;
+        }
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 60px;
+        }
+        h1 { 
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .tagline { 
+            font-size: 1.2em;
+            opacity: 0.95;
+            margin-bottom: 30px;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.3);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-top: 10px;
+            margin-right: 10px;
+        }
+        .content {
+            background: white;
+            border-radius: 12px;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h2 { 
+            font-size: 1.8em;
+            font-weight: 600;
+            margin-top: 40px;
+            margin-bottom: 25px;
+            color: #667eea;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        .purpose-section, .benefit-section, .roadmap-section {
+            margin-bottom: 50px;
+        }
+        .purpose-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        .card {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .card strong {
+            display: block;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        .benefits {
+            list-style: none;
+            margin: 20px 0;
+        }
+        .benefits li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .benefits li:before {
+            content: "✓ ";
+            color: #4caf50;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .roadmap {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 30px;
+        }
+        .step {
+            display: flex;
+            margin-bottom: 30px;
+            align-items: flex-start;
+        }
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        .step-content h3 {
+            margin-bottom: 8px;
+            color: #333;
+        }
+        .step-content p {
+            color: #666;
+            font-size: 0.95em;
+        }
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        .btn-secondary:hover {
+            background: #f8f9fa;
+        }
+        .example-scenario {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .example-scenario strong {
+            color: #1976d2;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .requirements {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .requirements strong {
+            display: block;
+            color: #e65100;
+            margin-bottom: 10px;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛒 DuckDB初心者ガイド</h1>
+            <p class="tagline">スーパーマーケット分析で学ぶSQL</p>
+            <span class="badge">初心者向け</span>
+            <span class="badge">実践的</span>
+            <span class="badge">ローカルで完結</span>
+        </header>
+
+        <div class="content">
+            <!-- 目的セクション -->
+            <section class="purpose-section">
+                <h2>📌 このガイドの目的</h2>
+                <p>データサイエンスやデータ分析を始めたいけど、難しい環境構築で挫折した経験はありませんか？このガイドは<strong>複雑な環境構築なし</strong>に、<strong>DuckDBというシンプルなツール</strong>を使って、データ分析の基礎を学びます。</p>
+                
+                <div class="purpose-cards">
+                    <div class="card">
+                        <strong>💻 プログラミング不要</strong>
+                        SQLだけでデータ分析ができます。Pythonを知らなくても大丈夫です。
+                    </div>
+                    <div class="card">
+                        <strong>🚀 5分で開始</strong>
+                        インストール〜最初のクエリ実行まで、わずか5分で完了。
+                    </div>
+                    <div class="card">
+                        <strong>🛒 実践的な例</strong>
+                        スーパーマーケットのリアルなデータを分析することで、すぐに仕事に応用できます。
+                    </div>
+                </div>
+
+                <div class="example-scenario">
+                    <strong>📊 学習の舞台：架空のスーパーマーケット「データマート田中」</strong>
+                    あなたは新しくデータ分析チームに配属されました。商品情報、売上データ、顧客情報を分析して、経営改善案を提示する仕事です。このガイドでは、その一連の分析スキルを身につけます。
+                </div>
+            </section>
+
+            <!-- 効果セクション -->
+            <section class="benefit-section">
+                <h2>✨ このガイドを学ぶことで得られるスキル</h2>
+                <ul class="benefits">
+                    <li><strong>SQL基礎</strong> — SELECT, WHERE, GROUP BY, JOINなどの本当に使える技術</li>
+                    <li><strong>データの見方</strong> — 生データから経営判断に必要な情報を引き出す思考法</li>
+                    <li><strong>ビジネス分析</strong> — 売上分析、顧客分析、商品分析など、実務で必要な分析手法</li>
+                    <li><strong>自信</strong> — 「データならいじれる」という自信が身につきます</li>
+                    <li><strong>次のステップへの道</strong> — BigQuery、PostgreSQL、Tableauなど、より高度なツールへステップアップする基礎</li>
+                </ul>
+            </section>
+
+            <!-- ロードマップセクション -->
+            <section class="roadmap-section">
+                <h2>🗺️ 学習ロードマップ（全5章・2-3時間）</h2>
+                
+                <div class="roadmap">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>準備編：DuckDBをセットアップしよう</h3>
+                            <p>DuckDBのインストール、初回起動、サンプルデータの準備。煩雑な環境構築なしに、5分で開始できます。</p>
+                            <p><strong>時間：10分</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>基礎編：はじめてのSQL — 商品テーブルを調査する</h3>
+                            <p>SELECT、WHERE、ORDER BYを使って、商品情報を自由に取得する。「2000円以上3000円以下の商品を探す」などの基本的なクエリを実行します。</p>
+                            <p><strong>時間：20分</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>実践編1：売上分析 — GROUP BYで全体像を把握する</h3>
+                            <p>集計関数（SUM, COUNT, AVG）とGROUP BYを使って、カテゴリ別売上、日別トレンド、商品ランキングを分析。ビジネスの意思決定に必要な数字を導き出します。</p>
+                            <p><strong>時間：30分</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>実践編2：顧客&セリングス分析 — JOINで複数のテーブルを結合</h3>
+                            <p>複数のテーブルを結合して、「各顧客の購買パターン」「売れ筋商品の顧客層」などを分析。ビジネス全体の理解が深まります。</p>
+                            <p><strong>時間：30分</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h3>追加編：データの読み込み・更新 & 大規模ファイルの取り扱い</h3>
+                            <p>CSV/Parquetを読み込み、テーブルを編集したり、超大容量データを高速に処理する方法を学びます。</p>
+                            <p><strong>時間：20分</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div class="step-content">
+                            <h3>応用編：総合分析＆提案 — データから意思決定を導き出す</h3>
+                            <p>ここまでの知識を組み合わせて、経営層に対する提案を作成します。「なぜこの施策が必要か」をデータで証明する力が身につきます。</p>
+                            <p><strong>時間：30分</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- データダウンロードセクション -->
+            <section>
+                <h2>📥 サンプルデータをダウンロード</h2>
+                <p>このガイドで使用する「データマート田中」のサンプルCSVファイルをダウンロードできます。</p>
+                
+                <div style="background: #f8f9fa; border-radius: 8px; padding: 25px; margin: 25px 0;">
+                    <p style="margin-bottom: 20px;">
+                        <strong>📊 products.csv</strong> — 商品情報テーブル（10個の商品データ）<br>
+                        <span style="font-size: 0.9em; color: #666;">商品ID、名前、カテゴリ、価格、在庫数を含む</span>
+                    </p>
+                    <a href="data/products.csv" download="products.csv" style="display: inline-block; background: #667eea; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; border: none; border-bottom: none; transition: all 0.3s;">
+                        ▼ products.csv をダウンロード
+                    </a>
+
+                    <p style="margin-top: 25px; margin-bottom: 20px;">
+                        <strong>📊 sales.csv</strong> — 売上情報テーブル（4日間の売上データ）<br>
+                        <span style="font-size: 0.9em; color: #666;">売上ID、商品ID、数量、日付を含む</span>
+                    </p>
+                    <a href="data/sales.csv" download="sales.csv" style="display: inline-block; background: #667eea; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; border: none; border-bottom: none; transition: all 0.3s;">
+                        ▼ sales.csv をダウンロード
+                    </a>
+                </div>
+
+                <div class="info" style="margin-top: 25px;">
+                    <strong>💡 使い方：</strong> ダウンロード後、DuckDBを起動してから、<code>CREATE TABLE products AS SELECT * FROM 'products.csv';</code> のように指定して使用します。
+                </div>
+            </section>
+
+            <!-- 出発点 -->
+            <section>
+                <h2>🎯 準備はいいですか？</h2>
+                <div class="requirements">
+                    <strong>このガイドで必要なもの：</strong>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>パソコン（Windows, Mac, Linux）</li>
+                        <li>インターネット接続（DuckDBダウンロード時のみ）</li>
+                        <li>好奇心とプリンアウト資料（今はブラウザだけでOK）</li>
+                    </ul>
+                </div>
+
+                <p style="margin-top: 30px; margin-bottom: 30px;">
+                    <strong>不要なもの：</strong> Pythonの知識、サーバーの知識、複雑な環境構築、高額なツールなど
+                </p>
+
+                <div class="cta-buttons">
+                    <a href="1-setup.html" class="btn btn-primary">▶ 今すぐ始める</a>
+                    <a href="../docs/index.html" class="btn btn-secondary">← 100本ノックに戻る</a>
+                </div>
+            </section>
+
+            <footer>
+                <p>DuckDB初心者ガイド | スーパーマーケット分析で学ぶSQL</p>
+                <p style="margin-top: 10px; font-size: 0.85em;">このガイドはデータサイエンス初心者のために作成されました。</p>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>

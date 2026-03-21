@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 11 - データサイエンス100本ノック</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1, h2 { color: #333; }
+        p { line-height: 1.6; }
+        pre { background: #f4f4f4; padding: 10px; border-radius: 5px; }
+        .container { max-width: 800px; margin: auto; }
+        a { text-decoration: none; color: #007bff; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html">← 目次に戻る</a>
+        <h1>Chapter 11　四則演算</h1>
+
+        <h2 id="knock063">KNOCK 063　四則演算　数値を引き算する</h2>
+        <p><strong>課題</strong>: 売上金額から原価を引いた利益を計算せよ。</p>
+        <p><strong>解説</strong>: 単純な減算演算。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT amount - cost AS profit FROM receipt;</code></pre>
+
+        <h2 id="knock064">KNOCK 064　四則演算　数値を割り算する</h2>
+        <p><strong>課題</strong>: 売上金額を数量で割った単価を計算せよ。</p>
+        <p><strong>解説</strong>: 除算演算。ゼロ除算に注意。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT amount / quantity AS unit_price FROM receipt WHERE quantity > 0;</code></pre>
+
+        <h2 id="knock065">KNOCK 065　四則演算　除算結果に対して有効桁数未満を切り捨てる</h2>
+        <p><strong>課題</strong>: 除算結果の小数点以下を切り捨てよ。</p>
+        <p><strong>解説</strong>: FLOOR()関数で切り捨て。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT FLOOR(amount / quantity) AS unit_price_floor FROM receipt;</code></pre>
+
+        <h2 id="knock066">KNOCK 066　小数の扱い　除算結果に対して有効桁数未満を四捨五入する</h2>
+        <p><strong>課題</strong>: 除算結果を小数第2位で四捨五入せよ。</p>
+        <p><strong>解説</strong>: ROUND()関数で四捨五入。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT ROUND(amount / quantity, 2) AS unit_price_round FROM receipt;</code></pre>
+
+        <h2 id="knock067">KNOCK 067　小数の扱い　除算結果に対して有効桁数未満を切り上げる</h2>
+        <p><strong>課題</strong>: 除算結果の小数点以下を切り上げよ。</p>
+        <p><strong>解説</strong>: CEIL()またはCEILING()関数で切り上げ。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT CEILING(amount / quantity) AS unit_price_ceil FROM receipt;</code></pre>
+
+        <h2 id="knock068">KNOCK 068　小数の扱い　乗算結果に対して有効桁数未満を切り捨てる</h2>
+        <p><strong>課題</strong>: 単価に数量を掛けた売上の小数点以下を切り捨てよ。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT FLOOR(unit_price * quantity) AS total_sales_floor FROM receipt;</code></pre>
+
+        <h2 id="knock069">KNOCK 069　集計結果の演算　集計結果から割合を計算する</h2>
+        <p><strong>課題</strong>: 顧客ごとの売上合計を全体売上で割った割合を計算せよ。</p>
+        <p><strong>解説</strong>: 集計結果に対する四則演算。</p>
+        <p><strong>解答例 (SQL)</strong>:</p>
+        <pre><code>SELECT customer_id, SUM(amount) AS total, SUM(amount) / SUM(SUM(amount)) OVER () AS ratio FROM receipt GROUP BY customer_id;</code></pre>
+
+        <hr style="margin-top: 40px; border: none; border-top: 1px solid #ddd;">
+        <p style="text-align: center; margin-top: 20px;">
+            <a href="index.html">← 目次に戻る</a>
+        </p>
+    </div>
+</body>
+</html>
