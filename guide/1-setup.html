@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 1：DuckDBをセットアップしよう | DuckDB初心者ガイド</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f7fa;
+            color: #333;
+            line-height: 1.7;
+        }
+        .container { 
+            max-width: 900px; 
+            margin: 0 auto; 
+            padding: 40px 20px;
+        }
+        header {
+            margin-bottom: 40px;
+        }
+        h1 { 
+            font-size: 2em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+        .breadcrumb {
+            color: #999;
+            font-size: 0.9em;
+            margin-bottom: 30px;
+        }
+        .breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        h2 { 
+            font-size: 1.5em;
+            font-weight: 600;
+            margin-top: 45px;
+            margin-bottom: 20px;
+            color: #333;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        h3 {
+            font-size: 1.2em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: #555;
+        }
+        p {
+            margin-bottom: 15px;
+        }
+        .content {
+            background: white;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .step-box {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 6px;
+        }
+        .step-box strong {
+            color: #667eea;
+        }
+        .command {
+            background: #f0f0f0;
+            color: #333;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.95em;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        .info {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        .checkmark:before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        .nav-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border: 2px solid #667eea;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+        .nav-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">← ガイドトップに戻る</a>
+        </div>
+
+        <header>
+            <h1>Chapter 1：DuckDBをセットアップしよう</h1>
+            <p style="color: #666; margin-top: 10px;">予想時間：10分</p>
+        </header>
+
+        <div class="content">
+            <h2>1.1 DuckDBとは</h2>
+            <p>DuckDBは、ローカルのパソコンでSQL分析ができる、<strong>超シンプルなツール</strong>です。</p>
+            <ul>
+                <li>📦 インストール〜実行まで、わずか3ステップ</li>
+                <li>🚀 複雑な環境構築が不要（サーバー、Docker不要）</li>
+                <li>💾 CSVファイルを直接クエリできる</li>
+                <li>🎯 データ分析の学習に最適</li>
+            </ul>
+
+            <div class="info">
+                <strong>💡 ポイント：</strong> DuckDBはあなたのパソコンの中で動作します。インターネットに繋ぐ必要もありません。だから初心者にぴったりです。
+            </div>
+
+            <h2>1.2 OSによるインストール方法</h2>
+
+            <h3>Windows の場合</h3>
+            <div class="step-box">
+                <strong>推奨方法：公式サイトからダウンロード（最も簡単）</strong>
+                
+                <p style="margin-top: 15px;">
+                    <strong>ステップ1:</strong> 以下のリンクをクリック<br>
+                    <a href="https://github.com/duckdb/duckdb/releases" target="_blank" style="color: #667eea; text-decoration: underline;">
+                        https://github.com/duckdb/duckdb/releases
+                    </a>
+                </p>
+
+                <p>
+                    <strong>ステップ2:</strong> ページを下にスクロールして、「<code>duckdb_windows-amd64.zip</code>」を探してクリック
+                </p>
+
+                <p>
+                    <strong>ステップ3:</strong> zipファイルを右クリック → 「すべて展開」でデスクトップに解凍
+                </p>
+
+                <p>
+                    <strong>ステップ4:</strong> デスクトップのDuckDBフォルダを開く
+                </p>
+
+                <p>
+                    <strong>ステップ5:</strong> フォルダ内で右クリック → 「その他のオプションを表示」→ 「Terminalで開く」または「PowerShellで開く」
+                </p>
+
+                <p style="margin-top: 15px;">
+                    <strong>ステップ6:</strong> 下のコマンドを貼り付けて、Enterキーを押す
+                </p>
+            </div>
+            <div class="command">duckdb test.duckdb</div>
+
+            <div class="success">
+                <strong>✓ 成功：</strong> 以下のような画面が表示されたら、セットアップ完了です。<br>
+                <code style="background: #1e1e1e; padding: 10px; border-radius: 4px; display: inline-block; margin-top: 10px;">
+                    D (1 tuples, 1 µs) exit
+                </code>
+            </div>
+
+            <h3>Mac の場合</h3>
+            <div class="step-box">
+                <strong>Homebrewを使うのが簡単です</strong>
+                
+                <p style="margin-top: 15px;">Terminalを開いて、このコマンドを入力：</p>
+            </div>
+            <div class="command">brew install duckdb</div>
+
+            <div class="info">
+                <strong>💡 Homebrewがない場合：</strong>
+                <a href="https://brew.sh/" target="_blank" style="color: #667eea;">https://brew.sh/</a> から先にインストールしてください。
+            </div>
+
+            <h3>Linux の場合</h3>
+            <div class="step-box">
+                <strong>Ubuntuなど、Debianベースの場合：</strong>
+            </div>
+            <div class="command">sudo apt-get install duckdb</div>
+
+            <div class="step-box" style="margin-top: 25px;">
+                <strong>または、公式サイトからダウンロード：</strong>
+            </div>
+            <div class="command">wget https://github.com/duckdb/duckdb/releases/download/v1.0.0/duckdb_linux-amd64.zip
+unzip duckdb_linux-amd64.zip
+sudo mv duckdb /usr/local/bin/</div>
+
+            <h2>1.3 インストール確認</h2>
+            <p>全OSで、Terminalを開いて以下を入力：</p>
+            <div class="command">duckdb --version</div>
+
+            <div class="success">
+                <strong>✓ 成功：</strong> バージョン番号が表示されたら、インストール完了です。<br>
+                例：v1.0.0
+            </div>
+
+            <h2>1.4 初回起動してみよう</h2>
+            <p>Terminalで以下を入力：</p>
+            <div class="command">duckdb beginner.duckdb</div>
+
+            <p>以下のような画面が表示されます：</p>
+            <div class="command">┌─────────────────────┐
+│ Welcome to DuckDB!  │
+└─────────────────────┘
+v1.0.0 (...)
+Enter ".help" for help.
+
+Database: beginner.duckdb
+D (no database) →</div>
+
+            <div class="info">
+                <strong>💡 プロンプトの見方：</strong> <code>D (no database) →</code> は、DuckDBが起動して、入力待機中の状態です。ここにSQLを入力できます。
+            </div>
+
+            <h2>1.5 簡単なテストクエリを実行</h2>
+            <p>まずは動作確認のため、簡単なクエリを実行します。以下をコピペして、Enterキーを押してください：</p>
+            <div class="command">SELECT * FROM (SELECT 1 as id, 'Hello DuckDB' as message);</div>
+
+            <p>以下が表示されたら、完璧です：</p>
+            <div class="command">┌────┬──────────────────┐
+│ id │     message      │
+├────┼──────────────────┤
+│  1 │ Hello DuckDB     │
+└────┴──────────────────┘
+(1 row)</div>
+
+            <div class="success">
+                <strong>✓ おめでとうございます！</strong> DuckDBが完璧に動作しています。これであなたはデータ分析の世界に一歩を踏み出しました。
+            </div>
+
+            <h2>1.6 DuckDBを終了する</h2>
+            <p>Terminalで以下を入力：</p>
+            <div class="command">.exit</div>
+
+            <p>または</p>
+            <div class="command">.quit</div>
+
+            <div class="warning">
+                <strong>⚠️ 注意：</strong> <code>.exit</code> は Ctrl+D でも代用できます。
+            </div>
+
+            <h2>1.7 次のステップへ</h2>
+            <p>セットアップが完了しました！次のChapter では、実際にスーパーマーケットのデータを使って、SQLを実行していきます。</p>
+
+            <h2>💡 TIPS：Chat生成AIを活用しよう</h2>
+            <p>例えば「DuckDBでCSVを読み込んで特定列だけ抽出するSQL」をAIに尋ねると、色んなバリエーションや説明を教えてくれます。学習や応用例をチャットで拡張すると便利です。</p>
+
+            <p style="margin-top: 30px; font-weight: 600;">準備はいいですか？</p>
+
+            <div class="navigation">
+                <a href="index.html" class="nav-btn">← ガイドトップに戻る</a>
+                <a href="2-first-sql.html" class="nav-btn">Next: はじめてのSQL →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

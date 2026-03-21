@@ -11,6 +11,8 @@
         .container { max-width: 800px; margin: auto; }
         a { text-decoration: none; color: #007bff; }
         a:hover { text-decoration: underline; }
+        code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; }
+        pre { background: #f4f4f4; padding: 10px; border-radius: 5px; overflow-x: auto; }
     </style>
 </head>
 <body>
@@ -18,23 +20,110 @@
         <a href="index.html">← 目次に戻る</a>
         <h1>Part 2　100本ノック環境のセットアップと利用方法</h1>
 
-        <h2 id="21">2.1　100 本ノック環境について</h2>
-        <p>100本ノック環境は、Dockerコンテナベースの仮想環境で、SQL、Python、Rの実行環境が整っています。データセットとサンプルコードが含まれており、すぐに学習を開始できます。</p>
+        <h2 id="21">2.1　DuckDBについて</h2>
+        <p>DuckDBは、SQLを使ってCSVやParquetなどのファイルを直接クエリできる、軽量で高速なデータベースエンジンです。インストールがシンプルで、複雑な環境構築が不要なため、データサイエンスの学習に最適です。本教材では、DuckDBを使ってSQLでのデータ操作を学びます。</p>
 
-        <h2 id="22">2.2　100本ノック環境を動かすために必要なリソースやソフトウェア</h2>
-        <p>必要なリソース: CPU 2コア以上、メモリ4GB以上、ストレージ10GB以上。ソフトウェア: Docker、Git。</p>
+        <h2 id="22">2.2　DuckDBのセットアップ</h2>
+        <p>DuckDBは複数のインストール方法があります。Pythonを使用する場合はPythonパッケージとして、Pythonを使わない場合はCLIツール（コマンドラインツール）として利用できます。DuckDBはメモリ上で動作する軽量エンジンで、外部サーバーやコンテナは不要です。</p>
 
-        <h2 id="23">2.3　Dockerのインストール</h2>
-        <p>Docker公式サイトからDocker Desktopをダウンロードし、インストールしてください。Windowsの場合、WSL2を有効化。</p>
+        <h2 id="23">2.3　DuckDBのインストール</h2>
+        
+        <h3>2.3.1　Python環境で使用する場合</h3>
+        <p>Pythonパッケージとしてインストール可能です。必要な環境は Python 3.6以上です：</p>
+        <pre><code>pip install duckdb</code></pre>
+        <p>Pythonスクリプト内で直接使用：</p>
+        <pre><code>import duckdb</code></pre>
 
-        <h2 id="24">2.4　Docker Desktopの起動</h2>
-        <p>インストール後、Docker Desktopを起動し、Docker Engineが動作していることを確認。</p>
+        <h3>2.3.2　Pythonを使わない場合（CLIツール）</h3>
+        <p>SQLを直接実行する場合は、DuckDBのCLIツールを使用します。以下の方法でインストール：</p>
+        
+        <p><strong>Windows の場合：</strong></p>
+        <p>最も簡単な方法は、公式サイトからDuckDBの実行ファイルをダウンロードすることです：</p>
+        <ol>
+            <li>以下のリンクにアクセス：<a href="https://github.com/duckdb/duckdb/releases" target="_blank">https://github.com/duckdb/duckdb/releases</a></li>
+            <li>最新バージョンの「duckdb_windows-amd64.zip」をダウンロード</li>
+            <li>zipファイルを解凍</li>
+            <li>解凍したフォルダに移動して、PowerShellを開く</li>
+            <li>以下のコマンドでDuckDBを起動：</li>
+        </ol>
+        <pre><code>.\duckdb.exe mydata.duckdb</code></pre>
 
-        <h2 id="25">2.5　100本ノック環境の取得</h2>
-        <p>GitHubからリポジトリをクローン: <code>git clone https://github.com/sawayamakouji/100n.git</code></p>
+        <p><strong>Chocolateyを使う方法（パッケージマネージャー）：</strong></p>
+        <p>パッケージマネージャーChocolateyがインストールされていれば、以下のコマンドで簡単にインストール可能です。PowerShellを<strong>管理者として実行</strong>してから：</p>
+        <pre><code>choco install duckdb</code></pre>
+        <p>Chocolateyをまだインストールされていない場合は、PowerShellを管理者として実行して以下を実行：</p>
+        <pre><code>Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))</code></pre>
 
-        <h2 id="26">2.6　100本ノック環境の起動</h2>
-        <p><code>docker-compose up</code> でコンテナを起動。ブラウザでアクセス可能。</p>
+        <p><strong>macOS の場合：</strong></p>
+        <pre><code>brew install duckdb</code></pre>
+
+        <p><strong>Linux の場合：</strong></p>
+        <pre><code># Ubuntu/Debian
+wget https://github.com/duckdb/duckdb/releases/download/v0.x.x/duckdb_linux-amd64.zip
+unzip duckdb_linux-amd64.zip
+sudo mv duckdb /usr/local/bin/</code></pre>
+
+        <p>インストール後、コマンドラインでDuckDBを起動：</p>
+        <pre><code>duckdb mydata.duckdb</code></pre>
+
+        <h2 id="24">2.4　DuckDBの起動と基本操作</h2>
+        <p>DuckDBは軽量で、複雑な起動処理は不要です。Python環境またはCLI環境で直接SQLを実行できます。</p>
+        
+        <h3>2.4.1　Python環境での使用</h3>
+        <p>PythonでDuckDBを使う場合：</p>
+        <pre><code>import duckdb
+
+# メモリ内データベースを使用
+conn = duckdb.connect(':memory:')
+
+# またはローカルファイルに保存
+conn = duckdb.connect('mydata.duckdb')</code></pre>
+
+        <h3>2.4.2　CLI環境での使用</h3>
+        <p>PowerShell、bash、コマンドプロンプトなどのターミナルで直接DuckDBを起動：</p>
+        <pre><code>duckdb mydata.duckdb</code></pre>
+        <p>起動後は、SQLを直接入力して実行できます：</p>
+        <pre><code>SELECT * FROM 'receipt.csv' LIMIT 10;</code></pre>
+
+        <h2 id="25">2.5　DuckDBでのSQL実行</h2>
+        <p>DuckDBはCSVやParquetなどのファイルを直接クエリできます。使用環境に応じた実行方法を選択してください。</p>
+        
+        <h3>2.5.1　Python環境での実行</h3>
+        <p>CSVファイルを読み込んでSQLで処理：</p>
+        <pre><code>import duckdb
+
+# CSVファイルを直接クエリ
+result = duckdb.query("SELECT * FROM 'receipt.csv' LIMIT 10").to_df()
+print(result)
+
+# または、テーブルを作成してから処理
+conn = duckdb.connect(':memory:')
+conn.execute("CREATE TABLE receipt AS SELECT * FROM 'receipt.csv'")
+df = conn.execute("SELECT COUNT(*) FROM receipt").df()
+print(df)</code></pre>
+
+        <h3>2.5.2　CLI環境での実行</h3>
+        <p>DuckDBを起動後、SQLコマンドを直接実行：</p>
+        <pre><code>D (no default database)> SELECT * FROM 'receipt.csv' LIMIT 10;
+
+-- テーブルを作成して処理
+D (no default database)> CREATE TABLE receipt AS SELECT * FROM 'receipt.csv';
+D (no default database)> SELECT COUNT(*) FROM receipt;</code></pre>
+        <p>終了は <code>.quit</code> または <code>.exit</code> コマンドで。</p>
+
+        <h2 id="26">2.6　DuckDBの利点</h2>
+        <p>DuckDBの主な利点：</p>
+        <ul>
+            <li><strong>軽量</strong> — インストールと起動が簡単、外部サーバー不要</li>
+            <li><strong>高速</strong> — CSV/Parquetファイルを直接クエリ可能</li>
+            <li><strong>Python統合</strong> — pandas DataFrameとの連携が容易</li>
+            <li><strong>OLAP最適化</strong> — 分析ワークロードに特化</li>
+        </ul>
+
+        <hr style="margin-top: 40px; border: none; border-top: 1px solid #ddd;">
+        <p style="text-align: center; margin-top: 20px;">
+            <a href="index.html">← 目次に戻る</a>
+        </p>
     </div>
 </body>
 </html>

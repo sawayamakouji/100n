@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 5：レポート作成 | DuckDB初心者ガイド</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f7fa; color: #333; line-height: 1.7; }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        header { margin-bottom: 40px; }
+        h1 { font-size: 2em; font-weight: 600; margin-bottom: 10px; color: #667eea; }
+        .breadcrumb { color: #999; font-size: 0.9em; margin-bottom: 30px; }
+        .breadcrumb a { color: #667eea; text-decoration: none; }
+        h2 { font-size: 1.5em; font-weight: 600; margin-top: 45px; margin-bottom: 20px; color: #333; padding-bottom: 10px; border-bottom: 2px solid #667eea; }
+        .content { background: white; border-radius: 8px; padding: 40px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .navigation { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 20px; border-top: 1px solid #eee; flex-wrap: wrap; gap: 15px; }
+        .nav-btn { display: inline-block; padding: 12px 24px; border: 2px solid #667eea; color: #667eea; text-decoration: none; border-radius: 6px; transition: all 0.3s; }
+        .nav-btn:hover { background: #667eea; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">← ガイドトップに戻る</a>
+        </div>
+        <header>
+            <h1>Chapter 5：レポート作成</h1>
+            <p style="color: #666; margin-top: 10px;">分析結果をまとめて提案資料を作る | 予想時間：30分</p>
+        </header>
+        <div class="content">
+            <h2>概要</h2>
+            <p>ここでは、これまで作成したクエリ結果を使ってレポートや資料を作成する基本的な考え方を学びます。DuckDBはクエリの出力をそのままCSVやMarkdownに書き出せるため、ExcelやGoogle Sheets、あるいはMarkdownベースのドキュメントに簡単に貼り付けられます。</p>
+
+            <h2>5.2 結果をCSVに保存する</h2>
+            <p>最も基本的な方法は<code>COPY</code>コマンドを使うことです。</p>
+            <div class="command">COPY (
+  SELECT category, SUM(quantity) as total_qty
+  FROM sales
+  GROUP BY category
+) TO 'report.csv' (FORMAT CSV, HEADER);
+</div>
+            <p>この操作でカレントディレクトリに<code>report.csv</code>が生成され、Excelなどで開くことができます。</p>
+
+            <h2>5.3 Markdownテーブルとして出力</h2>
+            <p>Markdown対応のレポートには、見た目そのまま貼り付けられるテーブルが便利です。</p>
+            <div class="command">COPY (
+  SELECT product_name, price, stock
+  FROM products
+  WHERE category = '飲料'
+) TO 'report.md' (FORMAT MARKDOWN);
+</div>
+            <p>生成された<code>report.md</code>をMarkdownファイルに結合すれば、そのままGitHubやWikiに貼れます。</p>
+
+            <h2>5.4 グラフ作成のヒント</h2>
+            <p>CSVを読み込めるツールなら何でも使えます。以下は例：</p>
+            <ul>
+                <li>Excel/Google Sheets – 挿入→グラフ</li>
+                <li>Pythonで<code>pandas.read_csv('report.csv')</code>→<code>df.plot.bar()</code></li>
+                <li>TableauやPower BIへインポート</li>
+            </ul>
+            <p>DuckDB自身はグラフ機能を持ちませんが、<code>COPY</code>で出力したデータはどんな可視化ツールでも活用できます。</p>
+            <h2>💡 TIPS：AIでレポート配布まで考える</h2>
+            <p>「MarkdownからPDFに変換するスクリプト」「Slackやメールに自動送信する方法」など、AIチャットに相談すると手順を提示してくれます。業務フロー全体を考えるときに便利です。</p>
+
+            <div class="navigation">
+                <a href="4-data-manipulation.html" class="nav-btn">← Chapter 4に戻る</a>
+                <a href="index.html" class="nav-btn">ガイドトップ →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

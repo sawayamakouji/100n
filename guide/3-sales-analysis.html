@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 3：売上分析 | DuckDB初心者ガイド</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f7fa;
+            color: #333;
+            line-height: 1.7;
+        }
+        .container { 
+            max-width: 900px; 
+            margin: 0 auto; 
+            padding: 40px 20px;
+        }
+        header { margin-bottom: 40px; }
+        h1 { 
+            font-size: 2em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+        .breadcrumb {
+            color: #999;
+            font-size: 0.9em;
+            margin-bottom: 30px;
+        }
+        .breadcrumb a { color: #667eea; text-decoration: none; }
+        h2 { 
+            font-size: 1.5em;
+            font-weight: 600;
+            margin-top: 45px;
+            margin-bottom: 20px;
+            color: #333;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        h3 {
+            font-size: 1.2em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: #555;
+        }
+        .content {
+            background: white;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .command {
+            background: #f0f0f0;
+            color: #333;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.95em;
+        }
+        .output {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+        }
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        .info {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        .scenario-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .nav-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border: 2px solid #667eea;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+        .nav-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">← ガイドトップに戻る</a>
+        </div>
+
+        <header>
+            <h1>Chapter 3：売上分析</h1>
+            <p style="color: #666; margin-top: 10px;">GROUP BYで全体像を把握する | 予想時間：30分</p>
+        </header>
+
+        <div class="content">
+            <div class="scenario-box">
+                <strong>📊 状況：</strong> 経営層が「どのカテゴリが売上を稼いでいるのか」「どの商品が人気なのか」と聞いています。全体目線で分析する必要があります。
+            </div>
+
+            <h2>3.1 サンプル売上データを準備</h2>
+            <p>Chapter 2のproductテーブルに加えて、売上テーブルを作成します。</p>
+
+            <h3>方法1：CSVファイルから直接読み込む（推奨）</h3>
+            <p>
+                <a href="data/sales.csv" download style="color: #667eea; text-decoration: underline;">sales.csv をダウンロード</a>
+                してから、DuckDBプロンプトで以下を実行：
+            </p>
+            <div class="command">CREATE TABLE sales AS SELECT * FROM 'sales.csv';</div>
+
+            <h3>方法2：SQLで直接作成する</h3>
+            <p>CSVファイルを使わない場合は、以下のコマンドをコピペして、売上データを作成：</p>
+            <div class="command">CREATE TABLE sales AS
+SELECT * FROM (
+  VALUES
+    (1, 101, 5, 2024-01-01),
+    (2, 102, 3, 2024-01-01),
+    (3, 103, 10, 2024-01-02),
+    (4, 105, 2, 2024-01-02),
+    (5, 107, 15, 2024-01-02),
+    (6, 101, 8, 2024-01-03),
+    (7, 109, 4, 2024-01-03),
+    (8, 110, 3, 2024-01-03)
+) AS t(sale_id, product_id, quantity, sale_date);
+</div>
+            <div class="success">
+                <strong>✓ 成功：</strong> 売上テーブルが作成されました。
+            </div>
+
+            <h2>3.2 基本的な集計：商品別の売上数量</h2>
+            <p>「どの商品が何個売れたのか」を知りたいとき、<code>GROUP BY</code>と<code>SUM</code>を使います：</p>
+            <div class="command">SELECT product_id, SUM(quantity) as total_qty
+FROM sales
+GROUP BY product_id
+ORDER BY total_qty DESC;</div>
+
+            <p>結果：</p>
+            <div class="output">product_id | total_qty
+----------+----------
+107        | 15
+101        | 13
+103        | 10
+...</div>
+
+            <div class="info">
+                <strong>💡 ポイント：</strong> <code>GROUP BY product_id</code> は「商品IDごとにグループ化する」という意味。<code>SUM(quantity)</code> で各グループの合計を計算。
+            </div>
+
+            <h2>3.3 売上金額を計算する（JOINの入門）</h2>
+            <p>商品の値段と売上数量を掛け合わせて、売上金額を計算します：</p>
+            <div class="command">SELECT s.product_id, p.product_name, p.price, 
+       SUM(s.quantity) as qty, 
+       SUM(s.quantity * p.price) as sales_amount
+FROM sales s
+INNER JOIN products p ON s.product_id = p.product_id
+GROUP BY s.product_id, p.product_name, p.price
+ORDER BY sales_amount DESC;</div>
+
+            <p>結果：</p>
+            <div class="output">product_id | product_name | price | qty | sales_amount
+----------+----------+-------+-----+-------
+107        | チョコレート | 98   | 15  | 1470
+101        | 玉ねぎ    | 98   | 13  | 1274
+...</div>
+
+            <h2>3.4 集計関数の種類</h2>
+            <ul>
+                <li><code>SUM()</code> — 合計</li>
+                <li><code>COUNT()</code> — 件数</li>
+                <li><code>AVG()</code> — 平均</li>
+                <li><code>MAX()</code> — 最大値</li>
+                <li><code>MIN()</code> — 最小値</li>
+            </ul>
+
+            <h2>3.5 カテゴリ別の売上分析</h2>
+            <div class="scenario-box">
+                <strong>📊 課題：</strong> 「カテゴリ別の売上金額は？どのカテゴリが稼ぎ頭？」
+            </div>
+            <div class="command">SELECT p.category, 
+       COUNT(DISTINCT s.product_id) as num_products,
+       SUM(s.quantity) as total_qty,
+       SUM(s.quantity * p.price) as sales_amount
+FROM sales s
+INNER JOIN products p ON s.product_id = p.product_id
+GROUP BY p.category
+ORDER BY sales_amount DESC;</div>
+
+            <div class="success">
+                <strong>✓ 完成！</strong> これで経営層へのレポートが作成できます。
+            </div>
+
+            <h2>3.6 クイズ：AVG()を使って平均値を計算</h2>
+            <div class="scenario-box">
+                <strong>📊 課題：</strong> 「各カテゴリの平均売上数量は？」
+            </div>
+
+            <p>ヒント：<code>AVG(s.quantity)</code> を使用します。</p>
+
+            <h2>💡 TIPS：生成AIでアイデアを得る</h2>
+            <p>「売上データに新しい列を追加するSQL」や「異常値を検出するクエリ」など、ChatGPTにプロンプトを投げると色んなサンプルが得られます。分析の幅が広がります。</p>
+
+            <div class="navigation">
+                <a href="2-first-sql.html" class="nav-btn">← Chapter 2に戻る</a>
+                <a href="4-data-manipulation.html" class="nav-btn">Chapter 4へ →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

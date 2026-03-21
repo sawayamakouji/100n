@@ -100,6 +100,11 @@ FROM receipt;</code></pre>
         <p><strong>解説</strong>: GROUP BY + HAVING句を使って統計量に対する条件指定。</p>
         <p><strong>解答例 (SQL)</strong>:</p>
         <pre><code>SELECT customer_id, AVG(amount) AS avg_amount FROM receipt GROUP BY customer_id HAVING AVG(amount) >= 1000;</code></pre>
+
+        <hr style="margin-top: 40px; border: none; border-top: 1px solid #ddd;">
+        <p style="text-align: center; margin-top: 20px;">
+            <a href="index.html">← 目次に戻る</a>
+        </p>
     </div>
 </body>
 </html>

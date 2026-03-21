@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 4：データ読み込み・更新 & 大規模ファイル | DuckDB初心者ガイド</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f7fa;
+            color: #333;
+            line-height: 1.7;
+        }
+        .container { 
+            max-width: 900px; 
+            margin: 0 auto; 
+            padding: 40px 20px;
+        }
+        header { margin-bottom: 40px; }
+        h1 { 
+            font-size: 2em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+        .breadcrumb {
+            color: #999;
+            font-size: 0.9em;
+            margin-bottom: 30px;
+        }
+        .breadcrumb a { color: #667eea; text-decoration: none; }
+        h2 { 
+            font-size: 1.5em;
+            font-weight: 600;
+            margin-top: 45px;
+            margin-bottom: 20px;
+            color: #333;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        .content {
+            background: white;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .command { background: #f0f0f0; color: #333; padding: 15px; border-radius: 6px; overflow-x: auto; margin: 15px 0; font-family: 'Consolas', 'Monaco', monospace; font-size: 0.95em; }
+        .output { background: #f0f0f0; padding: 15px; border-radius: 6px; overflow-x: auto; margin: 15px 0; font-family: 'Consolas', 'Monaco', monospace; font-size: 0.9em; }
+        .info { background: #d1ecf1; border-left: 4px solid #17a2b8; padding: 15px; border-radius: 6px; margin: 20px 0; }
+        .success { background: #d4edda; border-left: 4px solid #28a745; padding: 15px; border-radius: 6px; margin: 20px 0; }
+        .navigation { display: flex; justify-content: space-between; margin-top: 50px; padding-top: 20px; border-top: 1px solid #eee; flex-wrap: wrap; gap: 15px; }
+        .nav-btn { display: inline-block; padding: 12px 24px; border: 2px solid #667eea; color: #667eea; text-decoration: none; border-radius: 6px; transition: all 0.3s; }
+        .nav-btn:hover { background: #667eea; color: white; }
+        code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">← ガイドトップに戻る</a>
+        </div>
+
+        <header>
+            <h1>Chapter 4：データ読み込み・更新 & 大規模ファイル</h1>
+            <p style="color: #666; margin-top: 10px;">CSV/Parquetを扱ってテーブル編集・高速処理 | 予想時間：20分</p>
+        </header>
+
+        <div class="content">
+            <h2>4.1 サンプルデータの読み込み</h2>
+            <p>前章で使ったCSVファイルを例に、DuckDBでテーブルを読み込む方法を復習します。</p>
+            <div class="command">-- products.csv があるディレクトリで
+CREATE TABLE products AS SELECT * FROM 'products.csv';</div>
+
+            <p>読み込んだテーブルを確認：</p>
+            <div class="command">SELECT COUNT(*) FROM products;</div>
+
+            <div class="success"><strong>✓ 成功：</strong> レコード数が返ってきます。</div>
+
+            <h2>4.2 データの更新・追加・削除</h2>
+            <p>DuckDBはSQL標準のUPDATE/INSERT/DELETEに対応しています。</p>
+
+            <div class="command">-- 値段を変更
+UPDATE products SET price = price * 0.9 WHERE category = 'パン';
+
+-- 新商品を追加
+INSERT INTO products VALUES (111, 'サンドイッチ', 'パン', 250, 60);
+
+-- 在庫ゼロの商品を削除
+DELETE FROM products WHERE stock = 0;</div>
+
+            <div class="info"><strong>💡〉</strong> これらは軽量テーブルでも動作しますが、実際にはParquetへの書き出しで変更を永続化します。</div>
+
+            <h2>4.3 大規模データの取り扱いとParquet</h2>
+            <p>DuckDBは列指向フォーマットのParquetをネイティブに扱え、数十ギガバイト・テラバイトのファイルでも高速にクエリできます。</p>
+
+            <div class="command">-- Parquetファイルを読み込み
+CREATE TABLE bigdata AS SELECT * FROM 'huge_dataset.parquet';
+
+-- そのまま集計
+SELECT category, SUM(amount) FROM bigdata GROUP BY category;</div>
+
+            <div class="info"><strong>💡〉</strong> Parquetは圧縮・列スキップ機能があり、必要な列だけを読み込むため高速です。DuckDBは自動的に最適化してくれます。</div>
+
+            <h2>4.4 CSVからParquetに変換</h2>
+            <p>巨大なCSVをParquetへ変換しておくと後の分析がスムーズになります。</p>
+            <div class="command">COPY (SELECT * FROM 'products.csv') TO 'products.parquet' (FORMAT PARQUET);</div>
+
+            <div class="success"><strong>✓ 完了：</strong> 以降はParquetファイルを直接クエリできます。</div>
+
+            <h2>4.5 クイズ：データを一括更新しよう</h2>
+            <p>「価格が300円以上の全商品に10％割引を適用し、結果を確認してください」</p>
+
+            <h2>💡 TIPS：AIで大規模データ処理を学ぶ</h2>
+            <p>「Parquetの圧縮率を上げる方法」や「大量データを分割して読み込むテクニック」などをAIに聞くと、実践的なアドバイスが返ってきます。問題解決に役立ててください。</p>
+
+            <div class="navigation">
+                <a href="3-sales-analysis.html" class="nav-btn">← Chapter 3に戻る</a>
+                <a href="5-reporting.html" class="nav-btn">Next: レポート作成 →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
